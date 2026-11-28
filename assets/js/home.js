@@ -1,90 +1,85 @@
-document.addEventListener('DOMContentLoaded', () => {
-  /* TOAST NOTIFICATION (Auto-dismiss & Manual Close) */
-  const toast = document.getElementById('toastNotification');
-  const toastCloseBtn = document.getElementById('toastCloseBtn');
+$(document).ready(function(){
+    // Proses notifikasi toast
+    var toast = $("#toastNotification");
+    var toastCloseBtn = $("#toastCloseBtn");
 
-  if (toast) {
-    // toast dengan transisi masuk
-    setTimeout(() => {
-      toast.classList.add('show');
-    }, 100);
+    if(toast.length) {
+        // Output: tampilkan toast
+        setTimeout(function(){
+            toast.addClass("show");
+        }, 100);
 
-    // Otomatis tutup setelah 4 detik
-    const toastTimer = setTimeout(() => {
-      dismissToast();
-    }, 4000);
+        // Proses: tutup otomatis setelah 4 detik
+        var toastTimer = setTimeout(function(){
+            dismissToast();
+        }, 4000);
 
-    // Tombol close manual
-    if (toastCloseBtn) {
-      toastCloseBtn.addEventListener('click', () => {
-        clearTimeout(toastTimer);
-        dismissToast();
-      });
-    }
-
-    // Fungsi utk menutup dan menghapus toast dari DOM
-    function dismissToast() {
-      toast.classList.remove('show');
-      toast.classList.add('hide');
-      setTimeout(() => {
-        toast.remove();
-      }, 350);
-    }
-  }
-
-  /* NAVBAR MOBILE (Hamburger Menu) */
-  const hamburger = document.getElementById('navHamburger');
-  const navMenuContainer = document.getElementById('navMenuContainer');
-
-  if (hamburger && navMenuContainer) {
-    hamburger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = navMenuContainer.classList.toggle('open');
-      hamburger.classList.toggle('is-active', isOpen);
-    });
-
-    // Tutup menu jika click di luar navbar
-    document.addEventListener('click', (e) => {
-      if (!navMenuContainer.contains(e.target) && !hamburger.contains(e.target)) {
-        navMenuContainer.classList.remove('open');
-        hamburger.classList.remove('is-active');
-      }
-    });
-
-    // Tutup menu ketika link navigation diklik pada tampilan HP (breakpoint lg = 1024px)
-    const navLinks = navMenuContainer.querySelectorAll('.nav-link');
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth < 1024) {
-          navMenuContainer.classList.remove('open');
-          hamburger.classList.remove('is-active');
+        // Tombol tutup manual
+        if(toastCloseBtn.length) {
+            toastCloseBtn.click(function(){
+                clearTimeout(toastTimer);
+                dismissToast();
+            });
         }
-      });
-    });
-  }
 
-  /* USER PROFILE DROPDOWN (Ketika User Sudah Login) */
-  const userToggle = document.getElementById('userDropdownToggle');
-  const userDropdownMenu = document.getElementById('userDropdownMenu');
+        function dismissToast() {
+            toast.removeClass("show").addClass("hide");
+            setTimeout(function(){
+                toast.remove();
+            }, 350);
+        }
+    }
 
-  if (userToggle && userDropdownMenu) {
-    userToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      userDropdownMenu.classList.toggle('active');
-    });
+    // Proses menu hamburger (tampilan mobile)
+    var hamburger = $("#navHamburger");
+    var navMenuContainer = $("#navMenuContainer");
 
-    // Tutup dropdown jika klik di luar
-    document.addEventListener('click', (e) => {
-      if (!userToggle.contains(e.target) && !userDropdownMenu.contains(e.target)) {
-        userDropdownMenu.classList.remove('active');
-      }
-    });
+    if(hamburger.length && navMenuContainer.length) {
+        hamburger.on("click", function(e){
+            e.stopPropagation();
+            navMenuContainer.toggleClass("open");
+            hamburger.toggleClass("is-active", navMenuContainer.hasClass("open"));
+        });
 
-    // Tutup dropdown jika tekan tombol Escape
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        userDropdownMenu.classList.remove('active');
-      }
-    });
-  }
+        // Tutup menu jika klik di luar navbar
+        $(document).on("click", function(e){
+            if(!$(e.target).closest("#navMenuContainer, #navHamburger").length) {
+                navMenuContainer.removeClass("open");
+                hamburger.removeClass("is-active");
+            }
+        });
+
+        // Tutup menu saat link diklik di tampilan HP (breakpoint lg = 1024px)
+        navMenuContainer.find(".nav-link").click(function(){
+            if(window.innerWidth < 1024) {
+                navMenuContainer.removeClass("open");
+                hamburger.removeClass("is-active");
+            }
+        });
+    }
+
+    // Proses dropdown profil user
+    var userToggle = $("#userDropdownToggle");
+    var userDropdownMenu = $("#userDropdownMenu");
+
+    if(userToggle.length && userDropdownMenu.length) {
+        userToggle.on("click", function(e){
+            e.stopPropagation();
+            userDropdownMenu.toggleClass("active");
+        });
+
+        // Tutup dropdown jika klik di luar
+        $(document).on("click", function(e){
+            if(!$(e.target).closest("#userDropdownToggle, #userDropdownMenu").length) {
+                userDropdownMenu.removeClass("active");
+            }
+        });
+
+        // Tutup dropdown jika tekan tombol Escape
+        $(document).on("keydown", function(e){
+            if(e.key === "Escape") {
+                userDropdownMenu.removeClass("active");
+            }
+        });
+    }
 });

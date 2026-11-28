@@ -19,6 +19,8 @@ class User
 
     /**
      * Membuat ID user otomatis: U001, U002, U003, dst.
+     * Catatan: U001 sampai U005 dicadangkan untuk 5 akun admin yang dimasukkan manual,
+     * sehingga customer baru akan dimulai dari U006 ke atas.
      */
     private function generateId()
     {
@@ -26,6 +28,8 @@ class User
         $lastId = $stmt->fetchColumn();
 
         $next = $lastId ? ((int) substr($lastId, 1)) + 1 : 1;
+        // U001 sampai U005 dicadangkan untuk 5 akun admin, jadi customer mulai dari U006
+        $next = max($next, 6);
         return 'U' . str_pad($next, 3, '0', STR_PAD_LEFT);
     }
 
@@ -36,7 +40,7 @@ class User
     {
         $nama = trim($nama);
         $email = trim(strtolower($email));
-        // Ambil angka saja karena kolom no_telp di database bertipe NUMERIC(20)
+        // Ambil angka saja (buang spasi, strip, dan tanda +) agar format nomor seragam.
         $no_telp = preg_replace('/\D/', '', $no_telp);
 
         if ($nama === '' || $email === '' || $no_telp === '' || $password === '') {
@@ -115,8 +119,8 @@ class User
             session_start();
         }
         $_SESSION['user_id'] = $user['id_user'];
-        $_SESSION['nama']    = $user['nama'];
-        $_SESSION['role']    = $user['role'];
+        $_SESSION['nama'] = $user['nama'];
+        $_SESSION['role'] = $user['role'];
     }
 
     /**

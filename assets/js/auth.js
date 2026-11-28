@@ -1,34 +1,26 @@
-/* Fitur: Tombol Tampil/Sembunyikan Password */
-
-document.addEventListener('DOMContentLoaded', () => {
-  // Ambil semua tombol toggle password di halaman
-  const toggleButtons = document.querySelectorAll('.btn-toggle-password');
-
-  toggleButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      // Cari input password yang berada di dalam wrapper yang sama
-      const wrapper = btn.closest('.password-input-wrap');
-      if (!wrapper) return;
-
-      const passwordInput = wrapper.querySelector('input');
-      const icon = btn.querySelector('i');
-
-      if (!passwordInput) return;
-
-      // Toggle tipe input antara password dan text
-      if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        if (icon) {
-          icon.classList.remove('fa-eye');
-          icon.classList.add('fa-eye-slash');
+$(document).ready(function(){
+    // Tombol tampil/sembunyikan password
+    $(".btn-toggle-password").click(function(){
+        // GET elemen input dari wrapper yang sama
+        var btn = $(this);
+        var wrapper = btn.closest(".password-input-wrap");
+        if(!wrapper.length) {
+            return;
         }
-      } else {
-        passwordInput.type = 'password';
-        if (icon) {
-          icon.classList.remove('fa-eye-slash');
-          icon.classList.add('fa-eye');
+
+        var passwordInput = wrapper.find("input");
+        var icon = btn.find("i");
+        if(!passwordInput.length) {
+            return;
         }
-      }
+
+        // Proses & Output: ubah tipe input dan ikon mata
+        if(passwordInput.attr("type") === "password") {
+            passwordInput.attr("type", "text");
+            icon.removeClass("fa-eye").addClass("fa-eye-slash");
+        } else {
+            passwordInput.attr("type", "password");
+            icon.removeClass("fa-eye-slash").addClass("fa-eye");
+        }
     });
-  });
 });

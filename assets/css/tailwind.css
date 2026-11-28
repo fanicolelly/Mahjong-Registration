@@ -24,9 +24,9 @@
 
   /* 2. NOTIFIKASI TOAST (POPUP PESAN DI POJOK KANAN ATAS) */
 
-  /* fixed = posisi melayang, top-5 right-5 = pojok kanan atas, z-50 = lapis teratas */
+  /* fixed = posisi melayang di bawah navbar (top-20), z-50 = lapis teratas */
   .toast-container {
-    @apply fixed top-5 right-5 z-50 w-full max-w-sm px-4;
+    @apply fixed top-20 left-4 right-4 sm:left-auto sm:right-5 sm:w-full sm:max-w-sm z-50;
   }
 
   /* flex = susun ikon teks dan tombol, bg-burgundy = latar gelap, border-l-4 = aksen kiri */
@@ -141,9 +141,9 @@
     @apply hover:bg-crimson hover:text-white rounded-md px-5 h-11 text-sm font-bold transition;
   }
 
-  /* relative = penanda posisi dropdown */
+  /* relative = penanda posisi dropdown, self-start = di HP/tablet sejajar dengan tombol akun */
   .user-dropdown {
-    @apply relative;
+    @apply relative self-start lg:self-auto;
   }
 
   /* rounded-full = tombol oval nama user, border-gold = garis tepi emas */
@@ -158,9 +158,9 @@
     @apply w-6 h-6 rounded-full bg-gold text-burgundy flex items-center justify-center text-xs;
   }
 
-  /* hidden = tersembunyi default, absolute = mengambang di bawah tombol */
+  /* static di HP/tablet (accordion bersarang di dalam menu), absolute di laptop (pop-up mengambang) */
   .dropdown-menu {
-    @apply hidden absolute top-full right-0 w-52 bg-burgundy border border-gold rounded-md shadow-lg py-2;
+    @apply hidden static lg:absolute lg:top-full lg:right-0 w-52 bg-burgundy border border-gold rounded-md py-2 mt-2 shadow-lg z-50;
   }
 
   /* tampil saat dropdown aktif ditoggle JS */
@@ -446,6 +446,21 @@
     @apply flex items-center gap-3 bg-ivory border border-gold text-burgundy p-3.5 rounded-md text-sm mb-5;
   }
 
+  /* bg-red-50 border-red-600 = kotak kumpulan pesan error validasi form */
+  .auth-error-box {
+    @apply flex flex-col gap-1 bg-red-50 border border-red-600 text-red-800 p-3.5 rounded-md text-sm mb-5;
+  }
+
+  /* text-xs text-gray-500 = teks petunjuk kecil di bawah field input */
+  .form-hint {
+    @apply text-xs text-gray-500;
+  }
+
+  /* text-xs text-red-600 = pesan error merah di bawah input yang salah */
+  .form-error {
+    @apply text-xs text-red-600 font-medium;
+  }
+
   /* flex flex-col gap-4 = jarak antar kolom input */
   .auth-form {
     @apply flex flex-col gap-4;
@@ -464,6 +479,11 @@
   /* h-12 = tinggi input 48px, focus:border-gold = fokus warna emas */
   .form-input {
     @apply w-full h-12 px-3.5 text-sm bg-ivory border border-gray-300 rounded-md focus:outline-none focus:border-gold transition;
+  }
+
+  /* border-red-600 ring-1 = garis tepi & outline merah saat input tidak valid */
+  .form-input.is-invalid {
+    @apply border-red-600 ring-1 ring-red-600 focus:border-red-600;
   }
 
   /* relative = pembungkus posisi tombol mata password */
