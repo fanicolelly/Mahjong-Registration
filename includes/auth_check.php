@@ -1,9 +1,5 @@
 <?php
     // Pelindung halaman: wajib_login() untuk halaman user, wajib_admin() khusus admin.
-    // Parameter $prefix: '' untuk halaman di root, '../' untuk halaman di dalam satu subfolder (admin/, booking/, riwayat/).
-    // Pakai require_once dan panggil di baris paling atas sebelum ada output HTML.
-    // Halaman di root:      require_once("includes/auth_check.php"); wajib_login();
-    // Halaman di subfolder: require_once("../includes/auth_check.php"); wajib_admin('../');
 
     if(session_status() === PHP_SESSION_NONE) {
         session_start();
