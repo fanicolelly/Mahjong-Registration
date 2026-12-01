@@ -515,4 +515,606 @@
   .auth-back-link {
     @apply inline-flex items-center gap-2 text-beige hover:text-white text-sm mt-6 transition;
   }
+
+  /* ========================================================================
+     9. HALAMAN TUTORIAL (tutorial.php)
+     ======================================================================== */
+
+  /* --- Tata Letak Umum & Reuse Judul Section --- */
+
+  /* scroll-smooth = gulir halus saat klik navigasi cepat di tutorial */
+  .tutorial-page {
+    @apply scroll-smooth;
+  }
+
+  /* font-body bg-ivory text-burgundy = dasar halaman tutorial */
+  .tutorial-body {
+    @apply font-body bg-ivory text-burgundy;
+  }
+
+  /* section latar terang dengan batas emas tipis */
+  .tutorial-section-light {
+    @apply py-14 md:py-20 bg-ivory border-b border-gold/30 scroll-mt-16;
+  }
+
+  /* section latar burgundy gelap untuk selang-seling visual */
+  .tutorial-section-dark {
+    @apply py-14 md:py-20 bg-burgundy text-ivory border-b border-gold scroll-mt-16;
+  }
+
+  /* section terakhir sebelum footer tanpa border bawah */
+  .tutorial-section-last {
+    @apply py-14 md:py-20 bg-ivory scroll-mt-16;
+  }
+
+  /* max-w-3xl = pembatas lebar teks pengantar section */
+  .tutorial-section-head {
+    @apply max-w-3xl mx-auto;
+  }
+
+  /* variasi judul putih untuk section berlatar burgundy gelap */
+  .section-title.light {
+    @apply text-white mb-3;
+  }
+
+  /* deskripsi section terang */
+  .tutorial-section-desc {
+    @apply text-sm md:text-base text-burgundy/80 mt-2;
+  }
+
+  /* deskripsi section gelap */
+  .tutorial-section-desc.light {
+    @apply text-beige;
+  }
+
+  /* subjudul bagian di tengah halaman */
+  .tutorial-sub-title {
+    @apply font-heading text-xl md:text-2xl font-bold text-burgundy mb-5 text-center;
+  }
+
+  /* --- Hero Banner & Navigasi Cepat Tutorial --- */
+
+  /* susunan tengah untuk judul dan tombol lompat bagian */
+  .tutorial-hero-wrap {
+    @apply max-w-3xl mx-auto text-center flex flex-col items-center gap-4;
+  }
+
+  /* lencana kecil panduan pemula di atas judul hero */
+  .tutorial-hero-badge {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold bg-mahjong-red border border-gold/60 px-4 py-1.5 rounded-full;
+  }
+
+  /* subjudul hero dengan lebar nyaman dibaca */
+  .tutorial-hero-desc {
+    @apply text-sm md:text-base text-beige max-w-2xl leading-relaxed;
+  }
+
+  /* baris tombol navigasi cepat ke tiap langkah tutorial */
+  .tutorial-quick-nav {
+    @apply flex flex-wrap items-center justify-center gap-2.5 pt-3;
+  }
+
+  /* tombol pill navigasi cepat di hero tutorial */
+  .tutorial-quick-link {
+    @apply inline-flex items-center gap-2 bg-mahjong-red hover:bg-crimson text-ivory border border-gold/70 rounded-md px-4 py-2 text-xs sm:text-sm font-medium transition;
+  }
+
+  /* --- Tombol Filter Interaktif (Kategori Tile & Sistem Bermain) --- */
+
+  /* wadah baris tombol filter */
+  .tutorial-filter-bar {
+    @apply flex flex-wrap items-center justify-center gap-2 mb-8;
+  }
+
+  /* tombol filter tile (latar beige saat tidak aktif) */
+  .tile-filter-btn {
+    @apply bg-beige text-burgundy hover:bg-crimson hover:text-white border border-gold rounded-md px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer;
+  }
+
+  /* status aktif tombol filter tile */
+  .tile-filter-btn.active {
+    @apply bg-mahjong-red text-white;
+  }
+
+  /* tombol filter sistem bermain di section gelap */
+  .sys-filter-btn {
+    @apply bg-mahjong-red text-ivory hover:bg-crimson border border-gold rounded-md px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer;
+  }
+
+  /* status aktif tombol filter sistem bermain */
+  .sys-filter-btn.active {
+    @apply bg-gold text-burgundy font-bold hover:bg-gold hover:text-burgundy;
+  }
+
+  /* --- Komponen Visual Tile SVG (renderMahjongTile & renderTileGroup) --- */
+
+  /* pembungkus 1 tile beserta keterangan bawahnya */
+  .tile-item {
+    @apply inline-flex flex-col items-center gap-1.5 select-none;
+  }
+
+  /* kotak tile gading dengan bayangan bawah emas menyerupai ketebalan batu mahjong */
+  .tile-box {
+    @apply relative bg-ivory border border-[#D3C19F] flex items-center justify-center shadow-[0_3px_0_#C9A45C,0_4px_10px_rgba(59,9,11,0.16)];
+  }
+
+  /* ukuran tile sedang untuk galeri pengenalan tile */
+  .tile-box-md {
+    @apply w-16 h-22 sm:w-[70px] sm:h-24 rounded-lg p-1;
+  }
+
+  /* ukuran tile kecil untuk deretan contoh kombinasi dan tangan menang */
+  .tile-box-sm {
+    @apply w-10 h-14 sm:w-11 sm:h-[60px] rounded-md p-0.5;
+  }
+
+  /* kode indeks kecil di pojok kiri atas tile */
+  .tile-corner {
+    @apply absolute top-1 left-1.5 text-[9px] font-bold text-burgundy/60 leading-none;
+  }
+
+  /* gambar svg memenuhi kotak tile */
+  .tile-svg {
+    @apply w-full h-full;
+  }
+
+  /* teks label di bawah gambar tile */
+  .tile-caption {
+    @apply text-[11px] sm:text-xs font-medium text-burgundy/80 text-center leading-tight;
+  }
+
+  /* wadah deretan beberapa tile menjadi 1 set kombinasi */
+  .tile-strip {
+    @apply inline-flex flex-wrap items-center gap-1 bg-beige/60 border border-gold/50 rounded-lg px-2 py-2;
+  }
+
+  /* --- Bagian 1: Kartu Pengenalan Jenis Tile --- */
+
+  /* daftar kartu kelompok tile tersusun vertikal */
+  .tile-group-list {
+    @apply flex flex-col gap-6;
+  }
+
+  /* kartu kelompok tile (Wan, Tong, Tiao, Honor, Bonus) */
+  .tile-group-card {
+    @apply bg-beige/55 border border-gold rounded-xl p-5 md:p-7 shadow-sm;
+  }
+
+  /* bagian kepala kartu kelompok tile */
+  .tile-group-head {
+    @apply flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5 pb-4 border-b border-gold/50;
+  }
+
+  /* baris badge dan judul kelompok tile */
+  .tile-group-title-row {
+    @apply flex items-center gap-2.5;
+  }
+
+  /* judul kelompok tile */
+  .tile-group-title {
+    @apply font-heading text-xl md:text-2xl font-bold text-burgundy;
+  }
+
+  /* keterangan singkat kelompok tile */
+  .tile-group-desc {
+    @apply text-sm text-burgundy/80 mt-1;
+  }
+
+  /* lencana label merah mahjong */
+  .tile-badge-red {
+    @apply bg-mahjong-red text-ivory text-xs font-bold px-2.5 py-1 rounded;
+  }
+
+  /* lencana label burgundy untuk honor tiles */
+  .tile-badge-dark {
+    @apply bg-burgundy text-gold border border-gold text-xs font-bold px-2.5 py-1 rounded;
+  }
+
+  /* lencana label emas untuk bonus tiles */
+  .tile-badge-gold {
+    @apply bg-gold text-burgundy text-xs font-bold px-2.5 py-1 rounded;
+  }
+
+  /* kapsul catatan aturan kombinasi di kanan header kartu */
+  .tile-pill-note {
+    @apply text-xs font-semibold text-mahjong-red bg-ivory border border-gold px-3 py-1.5 rounded-full self-start md:self-auto;
+  }
+
+  /* grid 9 kolom untuk angka 1-9 Wan, Tong, Tiao */
+  .tile-grid-suit {
+    @apply grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-4 justify-items-center;
+  }
+
+  /* grid 2 kolom untuk kartu Angin/Naga dan Bunga/Musim */
+  .tutorial-grid-2 {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+  }
+
+  /* kotak dalam berwarna ivory untuk subkelompok tile */
+  .tile-subbox {
+    @apply bg-ivory/80 border border-gold/60 rounded-lg p-4;
+  }
+
+  /* judul subkelompok tile */
+  .tile-subbox-title {
+    @apply font-heading text-base font-bold text-burgundy mb-3 flex items-center gap-2;
+  }
+
+  /* grid 4 kolom untuk 4 Angin, 4 Bunga, 4 Musim */
+  .tile-grid-4 {
+    @apply grid grid-cols-4 gap-3 justify-items-center;
+  }
+
+  /* grid 3 kolom untuk 3 Naga */
+  .tile-grid-3 {
+    @apply grid grid-cols-3 gap-3 justify-items-center;
+  }
+
+  /* --- Bagian 2: Persiapan Awal Bermain --- */
+
+  /* grid 2 kolom untuk 4 langkah persiapan awal dan 4 kartu kombinasi */
+  .tutorial-cards-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+  }
+
+  /* kartu langkah persiapan berlatar merah mahjong */
+  .setup-card {
+    @apply bg-mahjong-red border border-gold rounded-xl p-6 flex flex-col gap-3 shadow-md;
+  }
+
+  /* kepala kartu langkah berisi nomor bulat dan judul */
+  .setup-card-head {
+    @apply flex items-center gap-3;
+  }
+
+  /* bulatan nomor urut 1-4 */
+  .setup-step-num {
+    @apply w-10 h-10 rounded-full bg-burgundy border border-gold text-gold font-heading font-bold text-lg flex items-center justify-center shrink-0;
+  }
+
+  /* judul langkah persiapan */
+  .setup-card-title {
+    @apply font-heading text-xl font-bold text-gold;
+  }
+
+  /* paragraf isi kartu persiapan */
+  .setup-card-text {
+    @apply text-sm text-beige leading-relaxed;
+  }
+
+  /* kotak alur rotasi arah angin pemain */
+  .setup-wind-flow {
+    @apply bg-burgundy/80 border border-gold/50 rounded-lg p-3.5 text-xs sm:text-sm text-ivory flex flex-wrap items-center justify-center gap-2 font-medium;
+  }
+
+  /* badge posisi dealer timur */
+  .setup-wind-dealer {
+    @apply bg-mahjong-red border border-gold px-2.5 py-1 rounded text-gold font-bold;
+  }
+
+  /* badge posisi angin pemain lainnya */
+  .setup-wind-seat {
+    @apply bg-burgundy border border-gold/50 px-2.5 py-1 rounded;
+  }
+
+  /* daftar poin di kartu persiapan */
+  .setup-list {
+    @apply text-xs sm:text-sm text-ivory/90 space-y-1.5 list-disc list-inside;
+  }
+
+  /* grid perbandingan jumlah tile awal (14 vs 13) */
+  .setup-tile-counts {
+    @apply grid grid-cols-2 gap-3 text-center;
+  }
+
+  /* kotak jumlah tile awal */
+  .setup-count-box {
+    @apply bg-burgundy border border-gold/60 rounded-lg p-3;
+  }
+
+  /* angka besar jumlah tile awal */
+  .setup-count-num {
+    @apply text-lg font-heading font-bold text-white;
+  }
+
+  /* angka emas untuk jatah awal Dealer (14 Tile) */
+  .setup-count-num.gold {
+    @apply text-gold;
+  }
+
+  /* kotak catatan tambahan di kartu langkah 4 */
+  .setup-note-box {
+    @apply text-xs sm:text-sm text-ivory/90 bg-burgundy/70 border border-gold/40 rounded-lg p-3;
+  }
+
+  /* --- Bagian 3: Alur Giliran & 4 Kombinasi Dasar --- */
+
+  /* kotak besar siklus giliran bermain */
+  .turn-box {
+    @apply bg-beige/60 border border-gold rounded-xl p-6 md:p-8 mb-10 shadow-sm;
+  }
+
+  /* judul siklus giliran */
+  .turn-title {
+    @apply font-heading text-xl md:text-2xl font-bold text-burgundy mb-5 flex items-center gap-2.5;
+  }
+
+  /* grid 3 kolom aksi giliran */
+  .turn-grid {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-5;
+  }
+
+  /* kartu masing-masing aksi giliran */
+  .turn-step {
+    @apply bg-ivory border border-gold/70 rounded-lg p-5;
+  }
+
+  /* label kecil aksi 1 / aksi 2 */
+  .turn-step-label {
+    @apply text-xs font-bold uppercase text-mahjong-red mb-1;
+  }
+
+  /* judul aksi giliran */
+  .turn-step-title {
+    @apply font-heading text-lg font-bold text-burgundy mb-2;
+  }
+
+  /* deskripsi aksi giliran */
+  .turn-step-desc {
+    @apply text-sm text-burgundy/80 leading-relaxed;
+  }
+
+  /* bar prioritas klaim buangan lawan */
+  .priority-bar {
+    @apply mt-5 bg-burgundy text-ivory rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3;
+  }
+
+  /* wadah pill urutan prioritas */
+  .priority-pills {
+    @apply flex flex-wrap items-center gap-2 text-xs font-bold;
+  }
+
+  /* prioritas 1: Menang */
+  .priority-pill-1 {
+    @apply bg-gold text-burgundy px-3 py-1 rounded-full;
+  }
+
+  /* prioritas 2: Pung / Kong */
+  .priority-pill-2 {
+    @apply bg-mahjong-red border border-gold text-white px-3 py-1 rounded-full;
+  }
+
+  /* prioritas 3: Chi */
+  .priority-pill-3 {
+    @apply bg-burgundy border border-gold/60 text-beige px-3 py-1 rounded-full;
+  }
+
+  /* kartu penjelasan Chi, Pung, Kong, dan Pair */
+  .meld-card {
+    @apply bg-white border border-gold/80 rounded-xl p-6 shadow-sm flex flex-col justify-between gap-4;
+  }
+
+  /* kepala kartu kombinasi */
+  .meld-head {
+    @apply flex items-center justify-between gap-2 mb-2;
+  }
+
+  /* judul kombinasi */
+  .meld-title {
+    @apply font-heading text-xl font-bold text-burgundy;
+  }
+
+  /* badge jumlah tile kombinasi */
+  .meld-count {
+    @apply text-xs font-semibold bg-beige text-burgundy px-2.5 py-1 rounded;
+  }
+
+  /* penjelasan kombinasi */
+  .meld-desc {
+    @apply text-sm text-burgundy/80 mb-3;
+  }
+
+  /* pembungkus contoh visual kombinasi */
+  .meld-example {
+    @apply flex flex-col gap-1.5;
+  }
+
+  /* label contoh visual kombinasi */
+  .meld-example-label {
+    @apply text-xs font-semibold text-burgundy/70;
+  }
+
+  /* --- Bagian 4: Penjelasan Fan & Sistem Bermain --- */
+
+  /* kotak sorotan penjelasan arti Fan, Tai, dan Yaku */
+  .fan-box {
+    @apply bg-mahjong-red border border-gold rounded-xl p-5 md:p-6 mb-8 shadow-md;
+  }
+
+  /* tata letak ikon dan isi kotak Fan */
+  .fan-box-inner {
+    @apply flex flex-col md:flex-row md:items-start gap-4;
+  }
+
+  /* kotak ikon bintang emas untuk Fan */
+  .fan-icon {
+    @apply w-11 h-11 rounded-lg bg-burgundy border border-gold text-gold flex items-center justify-center text-lg shrink-0;
+  }
+
+  /* judul kotak penjelasan Fan */
+  .fan-title {
+    @apply font-heading text-lg md:text-xl font-bold text-gold;
+  }
+
+  /* grid 2 kolom fungsi dan istilah Fan */
+  .fan-subgrid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs text-beige;
+  }
+
+  /* kotak kecil rincian di dalam kotak Fan */
+  .fan-subbox {
+    @apply bg-burgundy/75 border border-gold/40 rounded-lg p-3;
+  }
+
+  /* daftar vertikal kartu sistem bermain */
+  .system-list {
+    @apply flex flex-col gap-8;
+  }
+
+  /* kartu tiap sistem aturan Mahjong */
+  .system-card {
+    @apply bg-ivory text-burgundy border-2 border-gold rounded-2xl p-6 md:p-8 shadow-lg;
+  }
+
+  /* kepala kartu sistem bermain */
+  .system-head {
+    @apply flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-5 border-b border-gold/60;
+  }
+
+  /* badge nomor sistem bermain */
+  .system-badge {
+    @apply inline-block text-xs font-bold uppercase tracking-wider bg-mahjong-red text-ivory px-3 py-1 rounded-full mb-2;
+  }
+
+  /* judul nama sistem bermain */
+  .system-title {
+    @apply font-heading text-2xl md:text-3xl font-bold text-burgundy;
+  }
+
+  /* baris info ringkas jumlah tile dan syarat menang */
+  .system-meta {
+    @apply flex flex-wrap gap-2 text-xs font-semibold;
+  }
+
+  /* pill info jumlah tile / syarat sistem */
+  .system-meta-pill {
+    @apply bg-beige border border-gold px-3 py-1.5 rounded-md;
+  }
+
+  /* grid pengantar + kotak tips di sistem 1 */
+  .system-intro-grid {
+    @apply grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6;
+  }
+
+  /* kotak tips pemula */
+  .system-tip-box {
+    @apply bg-beige/70 border border-gold rounded-xl p-4 text-xs sm:text-sm space-y-2;
+  }
+
+  /* grid 3 poin ciri khas (dipakai di HKOS dan Riichi) */
+  .system-points-grid {
+    @apply grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs;
+  }
+
+  /* kotak poin ciri khas */
+  .system-point-item {
+    @apply bg-beige/60 border border-gold/60 rounded-lg p-3.5;
+  }
+
+  /* daftar bullet ciri sistem */
+  .system-bullet-list {
+    @apply list-disc list-inside space-y-1.5 text-burgundy/90;
+  }
+
+  /* pembungkus contoh tangan menang */
+  .win-examples-wrap {
+    @apply space-y-4;
+  }
+
+  /* kotak contoh tangan menang */
+  .win-example-box {
+    @apply bg-beige/40 border border-gold/70 rounded-xl p-4 md:p-5;
+  }
+
+  /* kepala kotak contoh tangan menang */
+  .win-example-head {
+    @apply flex flex-wrap items-center justify-between gap-2 mb-3;
+  }
+
+  /* judul contoh tangan menang */
+  .win-example-title {
+    @apply font-heading text-base md:text-lg font-bold text-burgundy;
+  }
+
+  /* badge keterangan contoh tangan menang */
+  .win-badge-ivory {
+    @apply text-xs font-semibold text-mahjong-red bg-ivory border border-gold px-2.5 py-1 rounded;
+  }
+
+  /* badge keterangan merah */
+  .win-badge-red {
+    @apply text-xs font-semibold bg-mahjong-red text-white px-2.5 py-1 rounded;
+  }
+
+  /* badge keterangan gelap */
+  .win-badge-dark {
+    @apply text-xs font-semibold bg-burgundy text-gold border border-gold px-2.5 py-1 rounded;
+  }
+
+  /* baris tile contoh tangan menang */
+  .win-tiles-row {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  /* teks penjelasan di bawah contoh tile menang */
+  .win-explain {
+    @apply text-xs text-burgundy/80 mt-2.5;
+  }
+
+  /* --- Bagian 5: Tabel Perbandingan & CTA Booking --- */
+
+  /* pembungkus tabel agar bisa digulir horizontal di HP */
+  .compare-table-wrap {
+    @apply overflow-x-auto bg-white border border-gold rounded-xl shadow-md mb-12;
+  }
+
+  /* tabel perbandingan sistem bermain */
+  .compare-table {
+    @apply w-full text-left border-collapse text-sm;
+  }
+
+  .compare-table thead tr {
+    @apply bg-burgundy text-gold font-heading;
+  }
+
+  .compare-table th {
+    @apply py-3.5 px-4 border-b border-gold;
+  }
+
+  .compare-table tbody {
+    @apply divide-y divide-gold/30 text-burgundy;
+  }
+
+  .compare-table tbody tr {
+    @apply hover:bg-beige/30 transition;
+  }
+
+  .compare-table td {
+    @apply py-3.5 px-4;
+  }
+
+  /* kotak ajakan booking meja di bagian bawah tutorial */
+  .tutorial-cta-box {
+    @apply bg-burgundy border-2 border-gold rounded-2xl p-8 md:p-10 text-center text-ivory shadow-lg;
+  }
+
+  /* judul kotak CTA */
+  .tutorial-cta-title {
+    @apply font-heading text-2xl md:text-3xl font-bold text-white mb-3;
+  }
+
+  /* teks deskripsi kotak CTA */
+  .tutorial-cta-desc {
+    @apply text-sm md:text-base text-beige max-w-xl mx-auto mb-6;
+  }
+
+  /* baris tombol CTA */
+  .tutorial-cta-actions {
+    @apply flex flex-col sm:flex-row items-center justify-center gap-4;
+  }
+
+  /* tombol kembali ke beranda di kotak CTA */
+  .btn-tutorial-back {
+    @apply inline-flex items-center justify-center gap-2 border border-gold text-beige hover:bg-mahjong-red hover:text-white rounded-md px-6 h-12 text-sm font-semibold transition w-full sm:w-auto;
+  }
 }
