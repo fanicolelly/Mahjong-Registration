@@ -185,61 +185,6 @@
                 <text x="30" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="' . $blue . '">' . $val . '</text>
                 <text x="30" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="' . $blue . '" font-family="serif">' . $char . '</text>
             ';
-        } elseif ($suit === 'animal') {
-            // 4 Tile Hewan khusus Singapore & Malaysian Mahjong
-            if ($val === 'cat') {
-                $cornerLabel = '貓';
-                $svgInner = '
-                    <text x="46" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="' . $red . '" font-family="serif">貓</text>
-                    <polygon points="18,34 21,21 28,29" fill="' . $dark . '"/>
-                    <polygon points="42,34 39,21 32,29" fill="' . $dark . '"/>
-                    <circle cx="30" cy="39" r="12" fill="' . $dark . '"/>
-                    <circle cx="25.5" cy="37" r="1.8" fill="' . $gold . '"/>
-                    <circle cx="34.5" cy="37" r="1.8" fill="' . $gold . '"/>
-                    <polygon points="28,41 32,41 30,43.5" fill="' . $red . '"/>
-                    <path d="M13 39 L21 40 M13 43 L21 42 M47 39 L39 40 M47 43 L39 42" stroke="' . $dark . '" stroke-width="1.4" stroke-linecap="round"/>
-                    <path d="M22 50 C20 62, 40 62, 38 50 Z" fill="' . $red . '"/>
-                    <path d="M38 57 C46 57, 48 48, 43 45" fill="none" stroke="' . $dark . '" stroke-width="2.5" stroke-linecap="round"/>
-                ';
-            } elseif ($val === 'mouse') {
-                $cornerLabel = '鼠';
-                $svgInner = '
-                    <text x="46" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="' . $blue . '" font-family="serif">鼠</text>
-                    <circle cx="22" cy="31" r="6" fill="' . $blue . '"/>
-                    <circle cx="34" cy="29" r="6" fill="' . $blue . '"/>
-                    <circle cx="22" cy="31" r="3" fill="#E8D5B5"/>
-                    <circle cx="34" cy="29" r="3" fill="#E8D5B5"/>
-                    <ellipse cx="30" cy="46" rx="13" ry="10" fill="' . $blue . '"/>
-                    <circle cx="23" cy="43" r="1.5" fill="#F8F4EC"/>
-                    <circle cx="17" cy="46" r="2" fill="' . $red . '"/>
-                    <path d="M43 48 C50 48, 51 58, 43 62 C36 65, 24 64, 18 61" fill="none" stroke="' . $blue . '" stroke-width="2.2" stroke-linecap="round"/>
-                ';
-            } elseif ($val === 'rooster') {
-                $cornerLabel = '雞';
-                $svgInner = '
-                    <text x="46" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="' . $red . '" font-family="serif">雞</text>
-                    <path d="M24 25 C22 19, 27 18, 28 22 C30 17, 35 18, 34 23 C37 20, 40 23, 36 27 Z" fill="' . $red . '"/>
-                    <circle cx="29" cy="31" r="6.5" fill="' . $gold . '"/>
-                    <circle cx="27" cy="30" r="1.4" fill="' . $dark . '"/>
-                    <polygon points="23,31 17,33 23,35" fill="' . $red . '"/>
-                    <path d="M24 37 C20 48, 25 58, 36 57 C43 56, 47 47, 44 39 C41 43, 35 42, 33 36 Z" fill="' . $red . '"/>
-                    <path d="M41 42 C47 36, 50 41, 45 48" fill="none" stroke="' . $green . '" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M27 57 L25 65 M34 57 L36 65" stroke="' . $dark . '" stroke-width="2" stroke-linecap="round"/>
-                ';
-            } else {
-                $cornerLabel = '蜈';
-                $svgInner = '
-                    <text x="46" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="' . $green . '" font-family="serif">蜈</text>
-                    <path d="M26 20 L22 14 M34 20 L38 14" stroke="' . $red . '" stroke-width="1.8" stroke-linecap="round"/>
-                    <circle cx="30" cy="23" r="4.5" fill="' . $red . '"/>
-                    <circle cx="30" cy="32" r="4.2" fill="' . $green . '"/>
-                    <circle cx="30" cy="40" r="4.2" fill="' . $dark . '"/>
-                    <circle cx="30" cy="48" r="4.2" fill="' . $green . '"/>
-                    <circle cx="30" cy="56" r="4" fill="' . $dark . '"/>
-                    <circle cx="30" cy="63" r="3.2" fill="' . $green . '"/>
-                    <path d="M25 31 L18 29 M35 31 L42 29 M25 39 L18 38 M35 39 L42 38 M25 47 L18 47 M35 47 L42 47 M25 55 L19 57 M35 55 L41 57" stroke="' . $red . '" stroke-width="1.6" stroke-linecap="round"/>
-                ';
-            }
         }
 
         $html = '<div class="tile-item">';
@@ -367,7 +312,7 @@
                         Cara Bermain <span class="gold-gradient">Mahjong</span>
                     </h1>
                     <p class="tutorial-hero-desc">
-                        Pelajari dari nol mulai dari pengenalan seluruh jenis tile, persiapan awal di meja, alur giliran bermain, sampai berbagai sistem aturan populer dunia lengkap dengan contoh tangan menangnya.
+                        Pelajari dari nol mulai dari pengenalan seluruh jenis tile, persiapan awal di meja, alur giliran bermain, sampai cara menyusun <strong>4 Set + 1 Pair</strong> untuk menang!
                     </p>
 
                     <!-- Navigasi Cepat Antar Bagian -->
@@ -375,8 +320,7 @@
                         <a href="#pengenalan-tile" class="tutorial-quick-link">1. Kenalan Tile</a>
                         <a href="#konteks-awal" class="tutorial-quick-link">2. Persiapan Awal</a>
                         <a href="#sistem-main" class="tutorial-quick-link">3. Alur &amp; Kombinasi</a>
-                        <a href="#varian-sistem" class="tutorial-quick-link">4. Sistem &amp; Cara Menang</a>
-                        <a href="#perbandingan" class="tutorial-quick-link">5. Tabel Ringkasan</a>
+                        <a href="#cara-menang" class="tutorial-quick-link">4. Cara Menang (4 Set + 1 Pair)</a>
                     </div>
                 </div>
             </div>
@@ -403,7 +347,6 @@
                     <button type="button" data-filter="tiao" class="tile-filter-btn">Tiao / Bambu (36)</button>
                     <button type="button" data-filter="honor" class="tile-filter-btn">Angin &amp; Naga (28)</button>
                     <button type="button" data-filter="bonus" class="tile-filter-btn">Bunga &amp; Musim (8)</button>
-                    <button type="button" data-filter="animal" class="tile-filter-btn">Hewan SG/MY (4)</button>
                 </div>
 
                 <div class="tile-group-list">
@@ -568,36 +511,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- 6. BONUS KHUSUS: TILE HEWAN (SINGAPORE & MALAYSIAN MAHJONG) -->
-                    <div class="tile-group-card" data-category="animal">
-                        <div class="tile-group-head">
-                            <div>
-                                <div class="tile-group-title-row">
-                                    <span class="tile-badge-gold">Bonus Khusus</span>
-                                    <h3 class="tile-group-title">Tile Hewan / Animal Tiles (動物牌)</h3>
-                                </div>
-                                <p class="tile-group-desc">
-                                    Masing-masing <strong>hanya ada 1 keping</strong> (total <strong>4 tile</strong>, sehingga 1 set menjadi <strong>148 tile</strong>). <br><strong>Tidak disusun di tangan!</strong> Sama seperti Bunga &amp; Musim, jika dapat langsung buka di pinggir meja lalu ambil 1 tile pengganti. <br><strong>Khusus dipakai untuk metode main:</strong> <strong>Singapore &amp; Malaysian Mahjong</strong> <br>(membentuk 2 pasangan rantai makanan untuk bonus <em>Tai</em> &amp; <em>Instant Pay</em>: <strong>Kucing &harr; Tikus</strong> dan <strong>Ayam &harr; Lipan</strong>).
-                                </p>
-                            </div>
-                            <span class="tile-pill-note">Khusus Singapore &amp; Malaysian Mahjong</span>
-                        </div>
-
-                        <div class="tile-subbox">
-                            <h4 class="tile-subbox-title">
-                                <i class="fa-solid fa-paw text-mahjong-red"></i> 4 Tile Hewan — 2 Pasangan Bonus (Kucing–Tikus &amp; Ayam–Lipan)
-                            </h4>
-                            <div class="tile-grid-4">
-                                <?php
-                                    echo renderMahjongTile('animal', 'cat', 'Kucing (貓) • Pasangan Tikus', 'md');
-                                    echo renderMahjongTile('animal', 'mouse', 'Tikus (鼠) • Pasangan Kucing', 'md');
-                                    echo renderMahjongTile('animal', 'rooster', 'Ayam (雞) • Pasangan Lipan', 'md');
-                                    echo renderMahjongTile('animal', 'centipede', 'Lipan (蜈) • Pasangan Ayam', 'md');
-                                ?>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -702,7 +615,7 @@
                     <span class="section-tag">Langkah 3 &bull; Cara Kerja Permainan</span>
                     <h2 class="section-title">Alur Giliran &amp; Kombinasi Dasar</h2>
                     <p class="tutorial-section-desc">
-                        Bayangkan Mahjong seperti menyusun kata atau kartu Remi: tujuanmu melengkapi <strong>4 Kelompok (Set) + 1 Pasangan (Pair)</strong> hingga total <strong>14 tile</strong> (kecuali Taiwanese 17 tile).
+                        Bayangkan Mahjong seperti menyusun kartu Remi: tujuanmu melengkapi <strong>4 Kelompok (Set) + 1 Pasangan (Pair)</strong> hingga total <strong>14 tile</strong>.
                     </p>
                 </div>
 
@@ -830,97 +743,84 @@
         </section>
 
         <!-- ==================================================================
-             BAGIAN 4: SEMUA SISTEM BERMAIN MAHJONG & CONTOH CARA MENANGNYA
+             BAGIAN 4: CARA MENANG MAHJONG (4 SET + 1 PAIR)
              ================================================================== -->
-        <section id="varian-sistem" class="tutorial-section-dark">
+        <section id="cara-menang" class="tutorial-section-dark">
             <div class="container">
                 <div class="section-header tutorial-section-head">
-                    <span class="section-tag">Langkah 4 &bull; Ragam Aturan Dunia</span>
-                    <h2 class="section-title light">Semua Sistem Bermain Mahjong &amp; Cara Menangnya</h2>
+                    <span class="section-tag">Langkah 4 &bull; Syarat Menang</span>
+                    <h2 class="section-title light">Cara Menang: Rumus 4 Set + 1 Pair</h2>
                     <p class="tutorial-section-desc light">
-                        Mahjong memiliki beberapa sistem aturan resmi di berbagai negara. Dasar kombinasinya sama, namun berbeda di <strong>jumlah tile, penggunaan bunga,</strong> dan <strong>syarat minimum poin untuk menang</strong>.
+                        Di permainan santai yang umum dimainkan di Indonesia, kamu tidak perlu pusing menghitung poin rumit. <br>Intinya cukup satu: rapikan semua <strong>14 tile</strong> di tanganmu menjadi <strong>4 Set + 1 Pair</strong>!
                     </p>
                 </div>
 
-                <!-- Penjelasan Apa Itu Fan / Tai / Yaku -->
+                <!-- Penjelasan Sederhana Rumus 4 Set + 1 Pair -->
                 <div class="fan-box">
                     <div class="fan-box-inner">
                         <div class="fan-icon">
-                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-trophy"></i>
                         </div>
                         <div class="space-y-2 text-sm">
-                            <h3 class="fan-title">Apa itu "Fan" (番), "Tai" (台), dan "Yaku" (役)?</h3>
+                            <h3 class="fan-title">Maksud dari "4 Set + 1 Pair = 14 Tile" itu apa?</h3>
                             <p class="text-ivory/95 leading-relaxed">
-                                Dalam Mahjong, <strong>Fan</strong> adalah <strong>satuan poin tingkat kesulitan kombinasi tangan</strong> saat kamu menang. Semakin sulit atau langka susunan tile yang kamu kumpulkan (misalnya punya 3 Naga, semua kembar 3, atau semuanya 1 warna), semakin besar nilai <strong>Fan</strong>-nya.
+                                Sepanjang permainan kamu memegang 13 tile, lalu saat dapat tile ke-14 (dari ambil di tembok atau klaim buangan lawan), seluruh tile harus pas terbagi menjadi <strong>4 kelompok isi 3</strong> + <strong>1 pasang isi 2</strong> tanpa ada sisa tile yang nganggur:
                             </p>
                             <div class="fan-subgrid">
                                 <div class="fan-subbox">
-                                    <strong class="gold block mb-1">2 Fungsi Utama Fan:</strong>
-                                    1) <strong>Syarat sah menang</strong> (di Hong Kong minimal 3 Fan, di MCR minimal 8 Fan).<br>
-                                    2) <strong>Penentu skor/bayaran</strong>—makin tinggi Fan, makin besar poin kemenanganmu!
+                                    <strong class="gold block mb-1">4 Set (masing-masing 3 tile = 12 tile):</strong>
+                                    Tiap Set boleh berupa <strong>Chi</strong> (3 angka berurutan, misal 1-2-3) atau <strong>Pung</strong> (3 tile kembar sama, misal 4-4-4).<br>
+                                    <em>Catatan: Kalau kamu punya <strong>Kong</strong> (kembar 4), tetap dihitung sebagai <strong>1 Set</strong>.</em>
                                 </div>
                                 <div class="fan-subbox">
-                                    <strong class="gold block mb-1">Istilah Berbeda di Tiap Negara:</strong>
-                                    Konsepnya sama, hanya beda sebutan:<br>
-                                    &bull; <strong>Fan</strong> = Cina / Hong Kong <br>
-                                    &bull; <strong>Tai</strong> = Singapura / Taiwan <br>
-                                    &bull; <strong>Yaku (pola) &amp; Han (poin)</strong> = Jepang
+                                    <strong class="gold block mb-1">1 Pair / Mata (2 tile kembar = 2 tile):</strong>
+                                    1 pasang tile yang persis sama sebagai penutup (contoh: 2 Naga Merah atau 2 angka 9 Tong).<br>
+                                    Total = <strong>12 + 2 = 14 Tile &rarr; Sah Menang ("Hu!")</strong>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tab Filter Sistem Bermain -->
-                <div class="tutorial-filter-bar" id="systemFilterBar">
-                    <button type="button" data-system="all" class="sys-filter-btn active">Tampilkan Semua</button>
-                    <button type="button" data-system="klasik" class="sys-filter-btn">1. Klasik / Rumahan &amp; MCR</button>
-                    <button type="button" data-system="hongkong" class="sys-filter-btn">2. Hong Kong (HKOS)</button>
-                    <button type="button" data-system="singapore" class="sys-filter-btn">3. Singapore / Malaysia</button>
-                    <button type="button" data-system="riichi" class="sys-filter-btn">4. Riichi (Jepang)</button>
-                    <button type="button" data-system="taiwan" class="sys-filter-btn">5. Taiwanese (16 Tile)</button>
-                </div>
-
                 <div class="system-list">
-
-                    <!-- ======================================================
-                         SISTEM 1: MAHJONG KLASIK / RUMAHAN & CHINESE OFFICIAL (MCR)
-                         ====================================================== -->
-                    <article class="system-card" data-system-card="klasik">
+                    <!-- KARTU UTAMA: ATURAN MAIN UMUM INDONESIA -->
+                    <article class="system-card">
                         <div class="system-head">
                             <div>
-                                <span class="system-badge">Sistem 1 &bull; Paling Ramah Pemula</span>
-                                <h3 class="system-title">Mahjong Klasik / Rumahan Indonesia &amp; Chinese Official (MCR)</h3>
+                                <h3 class="system-title">Contoh Susunan Tangan yang Sah Menang</h3>
                             </div>
                             <div class="system-meta">
-                                <span class="system-meta-pill">13 Tile di Tangan (Menang di 14)</span>
-                                <span class="system-meta-pill">144 Tile (dengan Bunga)</span>
+                                <span class="system-meta-pill">13 Tile di Tangan (Menang di 14 Tile)</span>
+                                <span class="system-meta-pill">Tanpa Syarat Poin Minimal</span>
                             </div>
                         </div>
 
                         <div class="system-intro-grid">
                             <div class="lg:col-span-2 space-y-3 text-sm leading-relaxed">
                                 <p>
-                                    <strong>Ciri khas:</strong> Ini aturan yang paling sering dipakai saat bermain santai di Indonesia atau turnamen resmi Tiongkok (MCR / <em>Guobiao</em>).
+                                    <strong>Bagaimana cara mendapatkan tile ke-14 untuk menang?</strong> Ada 2 cara:
                                 </p>
                                 <ul class="system-bullet-list">
-                                    <li><strong>Versi Rumahan / Pemula:</strong> Tidak ada syarat poin minimum! Siapa pun yang paling cepat melengkapi <strong>4 Set + 1 Pair = 14 tile</strong> (atau formasi khusus 7 Pair), langsung menang (<em>Hu</em>).</li>
-                                    <li><strong>Versi Turnamen MCR (Chinese Official):</strong> Ada 81 pola kombinasi resmi (<em>Fan</em>), dan pemain harus mengumpulkan minimal <strong>8 Fan</strong> untuk boleh menang agar permainan lebih menantang.</li>
-                                    <li><strong>Cara Menang:</strong> Bisa menang dari ambil sendiri di tembok (<em>Zimo</em>—semua pemain bayar) atau dari buangan lawan (<em>Dianpao</em>—yang membuang tile kemenangan yang bayar lebih besar).</li>
+                                    <li><strong>Ambil Sendiri (Zimo):</strong> Saat giliranmu ambil 1 tile dari tembok, ternyata tile itu langsung melengkapi <strong>4 Set + 1 Pair</strong>. Langsung buka semua tile dan ucapkan <strong>"Hu!" (Menang)</strong>.</li>
+                                    <li><strong>Makan Buangan Lawan:</strong> Saat kamu sudah kurang 1 tile lagi (<em>Tingpai</em> / siap menang) lalu lawan mana saja membuang tile yang kamu tunggu, kamu boleh langsung ambil tile itu untuk melengkapi Set atau Pair terakhirmu dan menang!</li>
+                                    <li><strong>Bunga &amp; Musim (Opsional):</strong> Jika pakai 8 tile Bunga &amp; Musim, buka saja di pinggir meja setiap kali dapat lalu ambil tile pengganti dari ujung belakang tembok—tidak ikut dihitung dalam 14 tile tangan.</li>
                                 </ul>
                             </div>
                             <div class="system-tip-box">
                                 <div class="font-heading font-bold text-burgundy text-base"><i class="fa-solid fa-lightbulb text-mahjong-red mr-1.5"></i>Tips Pemula</div>
-                                <p class="text-burgundy/85">Kalau baru pertama kali main bareng teman di Mahjong House, mulai dulu dengan <strong>versi Rumahan (tanpa syarat minimum Fan)</strong> supaya langsung paham ritme <strong>Chi, Pung, dan Hu</strong>!</p>
+                                <p class="text-burgundy/85">
+                                    Di awal permainan, buang dulu tile <strong>Angin/Naga</strong> atau angka pinggir (1 &amp; 9) yang sendirian. Fokus kumpulkan angka tengah (2–8) karena lebih mudah dibuat urutan (Chi)!
+                                </p>
                             </div>
                         </div>
 
-                        <!-- Contoh Menang Sistem 1 -->
+                        <!-- Contoh-Contoh Tangan Menang -->
                         <div class="win-examples-wrap">
+                            <!-- Contoh 1 -->
                             <div class="win-example-box">
                                 <div class="win-example-head">
-                                    <h4 class="win-example-title">Contoh A: Menang Standar (4 Set + 1 Pair = 14 Tile)</h4>
-                                    <span class="win-badge-ivory">Total 14 Tile (4 Set + 1 Pair)</span>
+                                    <h4 class="win-example-title">Contoh 1: Campuran Urutan (Chi) &amp; Kembar (Pung) — Paling Umum</h4>
+                                    <span class="win-badge-ivory">4 Set + 1 Pair = 14 Tile</span>
                                 </div>
                                 <div class="win-tiles-row">
                                     <?php
@@ -936,14 +836,71 @@
                                     ?>
                                 </div>
                                 <p class="win-explain">
-                                    <strong>Penjelasan:</strong><br> Set 1 Chi (1-2-3 Wan) + Set 2 Pung (4-4-4 Tong) + Set 3 Chi (6-7-8 Tiao) + Set 4 Pung (3 Angin Timur) + 1 Pair (2 Naga Merah). <br>Saat Naga Merah ke-2 didapat, langsung teriak <strong>"Hu!" (Menang)</strong>.
+                                    <strong>Cara bacanya:</strong><br>
+                                    &bull; <strong>Set 1 (Chi):</strong> 1-2-3 Wan &nbsp;|&nbsp;
+                                    <strong>Set 2 (Pung):</strong> 4-4-4 Tong &nbsp;|&nbsp;
+                                    <strong>Set 3 (Chi):</strong> 6-7-8 Tiao &nbsp;|&nbsp;
+                                    <strong>Set 4 (Pung):</strong> 3 Angin Timur &nbsp;|&nbsp;
+                                    <strong>1 Pair:</strong> 2 Naga Merah.<br>
+                                    Semua 14 tile sudah punya pasangan/kelompok masing-masing &rarr; <strong>MENANG!</strong>
                                 </p>
                             </div>
 
+                            <!-- Contoh 2 -->
                             <div class="win-example-box">
                                 <div class="win-example-head">
-                                    <h4 class="win-example-title">Contoh B: Tangan Spesial "Seven Pairs" / Qi Dui (7 Pasang = 14 Tile)</h4>
-                                    <span class="win-badge-ivory">Tidak pakai rumus 4 Set + 1 Pair</span>
+                                    <h4 class="win-example-title">Contoh 2: Semua Kembar 3 (All Pungs)</h4>
+                                    <span class="win-badge-red">4 Pung + 1 Pair = 14 Tile</span>
+                                </div>
+                                <div class="win-tiles-row">
+                                    <?php
+                                        echo renderTileGroup([['wan', 2], ['wan', 2], ['wan', 2]], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['tong', 7], ['tong', 7], ['tong', 7]], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['tiao', 9], ['tiao', 9], ['tiao', 9]], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['dragon', 'W'], ['dragon', 'W'], ['dragon', 'W']], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['tiao', 3], ['tiao', 3]], 'sm');
+                                    ?>
+                                </div>
+                                <p class="win-explain">
+                                    <strong>Cara bacanya:</strong><br>
+                                    Ke-4 Set semuanya berupa <strong>kembar 3 (Pung)</strong> tanpa ada urutan sama sekali, ditutup dengan <strong>1 Pair</strong> (2 keping 3 Tiao). Cocok kalau di tanganmu banyak tile kembar dan kamu sering klaim buangan lawan.
+                                </p>
+                            </div>
+
+                            <!-- Contoh 3 -->
+                            <div class="win-example-box">
+                                <div class="win-example-head">
+                                    <h4 class="win-example-title">Contoh 3: Menang dengan Ada Kong (Kembar 4)</h4>
+                                    <span class="win-badge-dark">Kong tetap dihitung 1 Set</span>
+                                </div>
+                                <div class="win-tiles-row">
+                                    <?php
+                                        echo renderTileGroup([['wan', 8], ['wan', 8], ['wan', 8], ['wan', 8]], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['tiao', 2], ['tiao', 3], ['tiao', 4]], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['tong', 5], ['tong', 6], ['tong', 7]], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['dragon', 'G'], ['dragon', 'G'], ['dragon', 'G']], 'sm');
+                                        echo '<span class="text-burgundy font-bold">+</span>';
+                                        echo renderTileGroup([['wan', 1], ['wan', 1]], 'sm');
+                                    ?>
+                                </div>
+                                <p class="win-explain">
+                                    <strong>Cara bacanya:</strong><br>
+                                    Walau terlihat ada 15 tile karena <strong>Set 1 adalah Kong (4 keping 8 Wan)</strong>, tetap sah menang! Kong tetap dihitung sebagai <strong>1 Set</strong> (karena saat membuat Kong kamu sudah ambil 1 tile pengganti dari tembok).
+                                </p>
+                            </div>
+
+                            <!-- Contoh 4 -->
+                            <div class="win-example-box">
+                                <div class="win-example-head">
+                                    <h4 class="win-example-title">Contoh 4 (Pengecualian Spesial): 7 Pasang / Seven Pairs</h4>
+                                    <span class="win-badge-ivory">7 Pair = 14 Tile</span>
                                 </div>
                                 <div class="win-tiles-row">
                                     <?php
@@ -957,365 +914,21 @@
                                     ?>
                                 </div>
                                 <p class="win-explain">
-                                    <strong>Penjelasan:</strong><br> Seluruh 14 tile tersusun tertutup dari <strong>7 pasang tile berbeda</strong> (harus <em>concealed</em> / belum pernah Chi atau Pung dari buangan orang).
+                                    <strong>Cara bacanya:</strong><br>
+                                    Ini satu-satunya formasi menang spesial yang tidak memakai rumus 4 Set + 1 Pair: cukup kumpulkan <strong>7 pasang tile kembar 2 yang berbeda</strong> secara tertutup (belum pernah Chi atau Pung dari buangan orang).
                                 </p>
                             </div>
                         </div>
                     </article>
-
-                    <!-- ======================================================
-                         SISTEM 2: HONG KONG OLD STYLE (HKOS)
-                         ====================================================== -->
-                    <article class="system-card" data-system-card="hongkong">
-                        <div class="system-head">
-                            <div>
-                                <span class="system-badge">Sistem 2 &bull; Populer di Asia Tenggara</span>
-                                <h3 class="system-title">Hong Kong Mahjong (HKOS / Cantonese)</h3>
-                            </div>
-                            <div class="system-meta">
-                                <span class="system-meta-pill">13 Tile di Tangan (Menang di 14)</span>
-                                <span class="system-meta-pill">Syarat Umum: Minimal 3 Fan</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-3 text-sm leading-relaxed mb-6">
-                            <p>
-                                <strong>Ciri khas:</strong> Sangat terkenal dengan aturan <strong>"Minimal 3 Fan"</strong> (poin kombinasi). Artinya, kamu <strong>tidak boleh sembarangan menang</strong> kalau kombinasi tanganmu cuma 0–2 Fan (kecuali meja menyepakati aturan 0 atau 1 Fan). Semakin tinggi nilai Fan (maksimal 8–13 Fan tergantung kesepakatan), semakin besar bayaran poinnya.
-                            </p>
-                            <div class="system-points-grid">
-                                <div class="system-point-item">
-                                    <strong class="text-burgundy block mb-1">1 Fan:</strong>
-                                    Pung Naga (中/發/白), Pung Angin Ronde/Kursi, Menang Ambil Sendiri (Zimo), Bunga cocok dengan nomor kursi, atau <em>Ping Hu</em> (semua Chi).
-                                </div>
-                                <div class="system-point-item">
-                                    <strong class="text-burgundy block mb-1">3 Fan (Langsung Layak Menang!):</strong>
-                                    <em>Peng Peng Hu</em> (All Pungs / semua kembar 3) atau <em>Hun Yi Se</em> (Half Flush: 1 jenis angka + Honor).
-                                </div>
-                                <div class="system-point-item">
-                                    <strong class="text-burgundy block mb-1">7–10 Fan (Skor Tinggi):</strong>
-                                    <em>Qing Yi Se</em> (Full Flush: 1 jenis angka murni tanpa Honor = 7 Fan), <em>Small Three Dragons</em> (5 Fan), <em>Big Three Dragons</em> (8 Fan).
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Contoh Menang HKOS -->
-                        <div class="win-examples-wrap">
-                            <div class="win-example-box">
-                                <div class="win-example-head">
-                                    <h4 class="win-example-title">Contoh A: Peng Peng Hu / All Pungs (3 Fan — Sah Menang!)</h4>
-                                    <span class="win-badge-red">Total: 3 Fan (+1 Fan jika ada Pung Naga)</span>
-                                </div>
-                                <div class="win-tiles-row">
-                                    <?php
-                                        echo renderTileGroup([['wan', 2], ['wan', 2], ['wan', 2]], 'sm');
-                                        echo renderTileGroup([['tong', 7], ['tong', 7], ['tong', 7]], 'sm');
-                                        echo renderTileGroup([['tiao', 9], ['tiao', 9], ['tiao', 9]], 'sm');
-                                        echo renderTileGroup([['dragon', 'W'], ['dragon', 'W'], ['dragon', 'W']], 'sm');
-                                        echo renderTileGroup([['tiao', 3], ['tiao', 3]], 'sm');
-                                    ?>
-                                </div>
-                                <p class="win-explain">
-                                    <strong>Penjelasan:</strong><br> Ke-4 set semuanya berupa <strong>Pung (kembar 3)</strong> tanpa ada Chi sama sekali (+ 1 Pair 3 Tiao). Di HKOS ini langsung bernilai 3 Fan (+1 Fan lagi dari Pung Naga Putih = 4 Fan).
-                                </p>
-                            </div>
-
-                            <div class="win-example-box">
-                                <div class="win-example-head">
-                                    <h4 class="win-example-title">Contoh B: Hun Yi Se / Half Flush (3 Fan) vs Qing Yi Se / Full Flush (7 Fan)</h4>
-                                    <span class="win-badge-dark">Hanya 1 Warna Suit</span>
-                                </div>
-                                <div class="space-y-3">
-                                    <div>
-                                        <div class="text-xs font-semibold text-burgundy mb-1">Half Flush (3 Fan): 1 Suit (Tiao) + Tile Angin/Naga</div>
-                                        <div class="win-tiles-row">
-                                            <?php
-                                                echo renderTileGroup([['tiao', 1], ['tiao', 2], ['tiao', 3]], 'sm');
-                                                echo renderTileGroup([['tiao', 4], ['tiao', 5], ['tiao', 6]], 'sm');
-                                                echo renderTileGroup([['tiao', 8], ['tiao', 8], ['tiao', 8]], 'sm');
-                                                echo renderTileGroup([['wind', 'S'], ['wind', 'S'], ['wind', 'S']], 'sm');
-                                                echo renderTileGroup([['dragon', 'G'], ['dragon', 'G']], 'sm');
-                                            ?>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="text-xs font-semibold text-burgundy mb-1">Full Flush (7 Fan): 100% 1 Suit Saja (Semua Tong, tanpa Honor)</div>
-                                        <div class="win-tiles-row">
-                                            <?php
-                                                echo renderTileGroup([['tong', 1], ['tong', 2], ['tong', 3]], 'sm');
-                                                echo renderTileGroup([['tong', 3], ['tong', 4], ['tong', 5]], 'sm');
-                                                echo renderTileGroup([['tong', 6], ['tong', 7], ['tong', 8]], 'sm');
-                                                echo renderTileGroup([['tong', 9], ['tong', 9], ['tong', 9]], 'sm');
-                                                echo renderTileGroup([['tong', 2], ['tong', 2]], 'sm');
-                                            ?>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- ======================================================
-                         SISTEM 3: SINGAPORE / MALAYSIAN MAHJONG
-                         ====================================================== -->
-                    <article class="system-card" data-system-card="singapore">
-                        <div class="system-head">
-                            <div>
-                                <span class="system-badge">Sistem 3 &bull; Cepat &amp; Dinamis</span>
-                                <h3 class="system-title">Singapore &amp; Malaysian Mahjong</h3>
-                            </div>
-                            <div class="system-meta">
-                                <span class="system-meta-pill">13 Tile di Tangan (Menang di 14)</span>
-                                <span class="system-meta-pill">Syarat Umum: Minimal 1 Tai (Maks 5 Tai)</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-3 text-sm leading-relaxed mb-6">
-                            <p>
-                                <strong>Ciri khas:</strong> Aturan di Singapura (dan mirip di Malaysia/Indonesia modern) terkenal seru karena <strong>pembayaran instan (Instant Pay)</strong> untuk Kong &amp; kombinasi bunga tertentu, serta syarat menang yang lebih ringan yaitu minimal <strong>1 Tai</strong> (maksimal batas 5 Tai).
-                            </p>
-                            <ul class="system-bullet-list">
-                                <li><strong>Bunga &amp; Hewan:</strong> Selain 8 Bunga/Musim standar, set Singapura sering menambah <strong>4 tile Hewan</strong> (Kucing, Tikus, Ayam, Lipan = 148 tile). Setiap pasang hewan yang cocok langsung memberi bonus poin instan!</li>
-                                <li><strong>Cara Mendapat Minimal 1 Tai:</strong> Cukup punya salah satu dari <strong> 1 Pung Naga, 1 Pung Angin Ronde/Kursi, Bunga</strong> yang nomornya cocok dengan nomor kursimu, tangan tertutup penuh (<em>Menqing</em>), atau <em>Ping Hu</em> (semua Chi).</li>
-                                <li><strong>Aturan Bao (Penalti):</strong> Jika kamu membuang tile berbahaya yang membuat lawan sukses menyelesaikan tangan super langka (misal 4 Pung Naga/Angin), penanggung bayaran bisa dibebankan padamu.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Contoh Menang Singapore -->
-                        <div class="win-example-box">
-                            <div class="win-example-head">
-                                <h4 class="win-example-title">Contoh Menang 1–2 Tai (Syarat Minimal Terpenuhi via Pung Naga)</h4>
-                                <span class="win-badge-red">Sah Menang (1 Tai dari Naga Hijau)</span>
-                            </div>
-                            <div class="win-tiles-row">
-                                <?php
-                                    echo renderTileGroup([['wan', 3], ['wan', 4], ['wan', 5]], 'sm');
-                                    echo renderTileGroup([['tong', 6], ['tong', 7], ['tong', 8]], 'sm');
-                                    echo renderTileGroup([['tiao', 2], ['tiao', 3], ['tiao', 4]], 'sm');
-                                    echo renderTileGroup([['dragon', 'G'], ['dragon', 'G'], ['dragon', 'G']], 'sm');
-                                    echo renderTileGroup([['wan', 7], ['wan', 7]], 'sm');
-                                ?>
-                            </div>
-                            <p class="win-explain">
-                                <strong>Penjelasan:</strong><br> Walaupun tangan ini berisi Chi campuran (Wan, Tong, Tiao), adanya <strong>Pung Naga Hijau (發-發-發)</strong> otomatis memberi <strong>1 Tai</strong>, sehingga sudah memenuhi syarat minimal 1 Tai untuk menang di Mahjong Singapura!
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- ======================================================
-                         SISTEM 4: RIICHI MAHJONG (JEPANG)
-                         ====================================================== -->
-                    <article class="system-card" data-system-card="riichi">
-                        <div class="system-head">
-                            <div>
-                                <span class="system-badge">Sistem 4 &bull; Paling Strategis &amp; Kompetitif</span>
-                                <h3 class="system-title">Riichi Mahjong (Japanese Mahjong)</h3>
-                            </div>
-                            <div class="system-meta">
-                                <span class="system-meta-pill">13 Tile di Tangan (Menang di 14)</span>
-                                <span class="system-meta-pill">136 Tile (Tanpa Bunga)</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-3 text-sm leading-relaxed mb-6">
-                            <p>
-                                <strong>Ciri khas:</strong> Populer di seluruh dunia (seperti di game <em>Mahjong Soul</em> &amp; turnamen internasional). Di Riichi, <strong>kamu WAJIB punya minimal 1 "Yaku" (pola tangan sah)</strong> untuk bisa menang! Tidak boleh asal 4 set + 1 pair.
-                            </p>
-                            <div class="system-points-grid">
-                                <div class="system-point-item">
-                                    <strong class="text-mahjong-red block text-sm mb-1">1. Deklarasi "Riichi!"</strong>
-                                    Jika tanganmu masih tertutup rapat (belum pernah Chi/Pung/Kong) dan tinggal tunggu 1 tile lagi (<em>Tenpai</em>), kamu bisa teriak <strong>"Riichi!"</strong> dan menaruh 1000 poin. Riichi sendiri sudah dihitung 1 Yaku!
-                                </div>
-                                <div class="system-point-item">
-                                    <strong class="text-mahjong-red block text-sm mb-1">2. Aturan Furiten (Hati-hati!)</strong>
-                                    Jika tile yang sedang kamu tunggu untuk menang <strong>pernah kamu buang sendiri</strong> sebelumnya, kamu kena status <em>Furiten</em>: tidak boleh menang dari buangan orang (<em>Ron</em>), hanya boleh dari ambil sendiri (<em>Tsumo</em>).
-                                </div>
-                                <div class="system-point-item">
-                                    <strong class="text-mahjong-red block text-sm mb-1">3. Dora (Tile Bonus)</strong>
-                                    Ada 1 tile terbuka di <em>Dead Wall</em> yang menentukan tile <strong>Dora</strong> (pengganda skor). Catatan penting: <strong>Dora bukan Yaku!</strong> Tetap butuh minimal 1 Yaku asli untuk menang.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Contoh Menang Riichi -->
-                        <div class="win-examples-wrap">
-                            <div class="win-example-box">
-                                <div class="win-example-head">
-                                    <h4 class="win-example-title">Contoh A: Yaku "Tanyao / All Simples" (1 Yaku — Paling Favorit Pemula!)</h4>
-                                    <span class="win-badge-red">Boleh Open (Chi/Pung) maupun Closed</span>
-                                </div>
-                                <div class="win-tiles-row">
-                                    <?php
-                                        echo renderTileGroup([['wan', 2], ['wan', 3], ['wan', 4]], 'sm');
-                                        echo renderTileGroup([['tong', 4], ['tong', 5], ['tong', 6]], 'sm');
-                                        echo renderTileGroup([['tiao', 3], ['tiao', 4], ['tiao', 5]], 'sm');
-                                        echo renderTileGroup([['tiao', 7], ['tiao', 7], ['tiao', 7]], 'sm');
-                                        echo renderTileGroup([['tong', 2], ['tong', 2]], 'sm');
-                                    ?>
-                                </div>
-                                <p class="win-explain">
-                                    <strong>Penjelasan:</strong> Seluruh 14 tile hanya memakai <strong>angka tengah 2 sampai 8</strong>—sama sekali tidak ada angka 1, angka 9, Angin, maupun Naga. Karena bebas dari tile ujung/honor, otomatis sah sebagai 1 Yaku (<em>Tanyao</em>)!
-                                </p>
-                            </div>
-
-                            <div class="win-example-box">
-                                <div class="win-example-head">
-                                    <h4 class="win-example-title">Contoh B: Yakuman Langka "Kokushi Musou / Thirteen Orphans"</h4>
-                                    <span class="win-badge-dark">Skor Tertinggi (Yakuman)</span>
-                                </div>
-                                <div class="win-tiles-row">
-                                    <?php
-                                        echo renderTileGroup([
-                                            ['wan', 1], ['wan', 9],
-                                            ['tong', 1], ['tong', 9],
-                                            ['tiao', 1], ['tiao', 9],
-                                            ['wind', 'E'], ['wind', 'S'], ['wind', 'W'], ['wind', 'N'],
-                                            ['dragon', 'R'], ['dragon', 'G'], ['dragon', 'W'],
-                                            ['dragon', 'R'],
-                                        ], 'sm');
-                                    ?>
-                                </div>
-                                <p class="win-explain">
-                                    <strong>Penjelasan:</strong> Kumpulkan <strong>1 keping masing-masing</strong> dari semua angka ujung (1 &amp; 9 Wan, 1 &amp; 9 Tong, 1 &amp; 9 Tiao), semua 4 Angin, dan semua 3 Naga (13 tile berbeda), lalu tambah <strong>1 keping kembarannya</strong> (di contoh ini Naga Merah ke-2) sehingga jadi 14 tile.
-                                </p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- ======================================================
-                         SISTEM 5: TAIWANESE MAHJONG (16-TILE)
-                         ====================================================== -->
-                    <article class="system-card" data-system-card="taiwan">
-                        <div class="system-head">
-                            <div>
-                                <span class="system-badge">Sistem 5 &bull; Unik 16 Tile</span>
-                                <h3 class="system-title">Taiwanese Mahjong (16-Tile System)</h3>
-                            </div>
-                            <div class="system-meta">
-                                <span class="system-meta-pill">16 Tile di Tangan (Menang di 17!)</span>
-                                <span class="system-meta-pill">144 Tile (dengan Bunga)</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-3 text-sm leading-relaxed mb-6">
-                            <p>
-                                <strong>Ciri khas:</strong> Berbeda dari varian lain yang memegang 13 tile, di Mahjong Taiwan setiap pemain memegang <strong>16 tile di tangan</strong> (Dealer dapat 17 tile di awal). Karena pegang lebih banyak tile, pemain lebih mudah membentuk banyak kombinasi beruntun dalam satu ronde.
-                            </p>
-                            <ul class="system-bullet-list">
-                                <li><strong>Rumus Menang:</strong> 5 Set (Chi / Pung / Kong) + 1 Pair = 17 Tile!</li>
-                                <li><strong>Tidak Ada Minimum Tai:</strong> Kamu boleh langsung menang kapan saja begitu 5 Set + 1 Pair terbentuk (<em>Pi Hu</em>), lalu poin dihitung dari jumlah <em>Tai</em> (bunga, angka berurutan, menang sendiri, dsb).</li>
-                                <li><strong>Fitur Khas "Lianzhuang" (Streak Dealer):</strong> Jika Dealer menang atau seri, posisinya berlanjut dan setiap kali Dealer menang berturut-turut, nilai poin bonusnya terus bertambah!</li>
-                            </ul>
-                        </div>
-
-                        <!-- Contoh Menang Taiwanese 17-Tile -->
-                        <div class="win-example-box">
-                            <div class="win-example-head">
-                                <h4 class="win-example-title">Contoh Menang Taiwanese (5 Set + 1 Pair = 17 Tile)</h4>
-                                <span class="win-badge-red">Total 17 Tile</span>
-                            </div>
-                            <div class="win-tiles-row">
-                                <?php
-                                    echo renderTileGroup([['wan', 1], ['wan', 2], ['wan', 3]], 'sm');
-                                    echo '<span class="text-burgundy font-bold">+</span>';
-                                    echo renderTileGroup([['wan', 6], ['wan', 7], ['wan', 8]], 'sm');
-                                    echo '<span class="text-burgundy font-bold">+</span>';
-                                    echo renderTileGroup([['tong', 2], ['tong', 3], ['tong', 4]], 'sm');
-                                    echo '<span class="text-burgundy font-bold">+</span>';
-                                    echo renderTileGroup([['tiao', 5], ['tiao', 5], ['tiao', 5]], 'sm');
-                                    echo '<span class="text-burgundy font-bold">+</span>';
-                                    echo renderTileGroup([['wind', 'W'], ['wind', 'W'], ['wind', 'W']], 'sm');
-                                    echo '<span class="text-burgundy font-bold">+</span>';
-                                    echo renderTileGroup([['tong', 9], ['tong', 9]], 'sm');
-                                ?>
-                            </div>
-                            <p class="win-explain">
-                                <strong>Penjelasan:</strong> Set 1 (1-2-3 Wan) + Set 2 (6-7-8 Wan) + Set 3 (2-3-4 Tong) + Set 4 (5-5-5 Tiao) + Set 5 (3 Angin Barat) + 1 Pair (9-9 Tong) = <strong>17 tile lengkap!</strong>
-                            </p>
-                        </div>
-                    </article>
-
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             BAGIAN 5: TABEL PERBANDINGAN SINGKAT & CTA BOOKING
+             BAGIAN 5: CTA BOOKING MEJA
              ================================================================== -->
-        <section id="perbandingan" class="tutorial-section-last">
+        <section id="siap-bermain" class="tutorial-section-last">
             <div class="container">
-                <div class="section-header tutorial-section-head">
-                    <span class="section-tag">Ringkasan Cepat</span>
-                    <h2 class="section-title">Perbandingan Semua Sistem Bermain</h2>
-                    <p class="tutorial-section-desc">
-                        Bingung mau main pakai aturan yang mana bareng temanmu nanti? Cek tabel perbandingan ini sebelum duduk di meja!
-                    </p>
-                </div>
-
-                <div class="compare-table-wrap">
-                    <table class="compare-table">
-                        <thead>
-                            <tr>
-                                <th>Sistem Bermain</th>
-                                <th>Tile di Tangan</th>
-                                <th>Rumus Menang</th>
-                                <th>Pakai Bunga?</th>
-                                <th>Syarat Khusus Menang</th>
-                                <th>Cocok Untuk</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="font-bold">Rumahan Indonesia</td>
-                                <td>13 tile</td>
-                                <td>4 Set + 1 Pair (14)</td>
-                                <td>Opsional</td>
-                                <td>Bebas (tidak wajib poin min.)</td>
-                                <td>Pemula &amp; main santai</td>
-                            </tr>
-                            <tr>
-                                <td class="font-bold">Chinese Official (MCR)</td>
-                                <td>13 tile</td>
-                                <td>4 Set + 1 Pair (14)</td>
-                                <td>Ya (144)</td>
-                                <td>Minimal 8 Fan (81 pola)</td>
-                                <td>Kompetitif &amp; variasi pola</td>
-                            </tr>
-                            <tr>
-                                <td class="font-bold">Hong Kong (HKOS)</td>
-                                <td>13 tile</td>
-                                <td>4 Set + 1 Pair (14)</td>
-                                <td>Ya (144)</td>
-                                <td>Umumnya minimal 3 Fan</td>
-                                <td>Grup reguler &amp; klasik</td>
-                            </tr>
-                            <tr>
-                                <td class="font-bold">Singapore / Malaysia</td>
-                                <td>13 tile</td>
-                                <td>4 Set + 1 Pair (14)</td>
-                                <td>Ya (+4 Hewan)</td>
-                                <td>Minimal 1 Tai (Instant Pay)</td>
-                                <td>Main cepat &amp; seru</td>
-                            </tr>
-                            <tr>
-                                <td class="font-bold">Riichi (Jepang)</td>
-                                <td>13 tile</td>
-                                <td>4 Set + 1 Pair (14)</td>
-                                <td>Tidak (136)</td>
-                                <td>Wajib min. 1 Yaku + cek Furiten</td>
-                                <td>Strategi &amp; pemain game online</td>
-                            </tr>
-                            <tr>
-                                <td class="font-bold">Taiwanese (16-Tile)</td>
-                                <td>16 tile</td>
-                                <td>5 Set + 1 Pair (17)</td>
-                                <td>Ya (144)</td>
-                                <td>Tidak wajib min. Tai (Lianzhuang)</td>
-                                <td>Suka tangan besar &amp; cepat jadi</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
                 <!-- CTA Siap Bermain di Mahjong House (reuse .btn-primary) -->
                 <div class="tutorial-cta-box">
                     <h3 class="tutorial-cta-title">
@@ -1376,21 +989,6 @@
                 } else {
                     $(".tile-group-card").hide();
                     $('.tile-group-card[data-category="' + filter + '"]').fadeIn(180);
-                }
-            });
-
-            // Filter sistem bermain di Bagian 4
-            $(".sys-filter-btn").on("click", function () {
-                var system = $(this).data("system");
-
-                $(".sys-filter-btn").removeClass("active");
-                $(this).addClass("active");
-
-                if (system === "all") {
-                    $(".system-card").fadeIn(180);
-                } else {
-                    $(".system-card").hide();
-                    $('.system-card[data-system-card="' + system + '"]').fadeIn(180);
                 }
             });
         });
