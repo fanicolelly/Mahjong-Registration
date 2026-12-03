@@ -65,8 +65,12 @@
             $field_errors['no_hp'][] = 'Nomor HP wajib diisi.';
         } else {
             $len_digits = strlen($digits);
-            if(strpos($digits, '08') !== 0 || $len_digits < $min_hp_digit || $len_digits > $max_hp_digit) {
+            if(strpos($digits, '08') !== 0) {
+                // Cek awalan nomor HP
                 $field_errors['no_hp'][] = 'Nomor HP harus diawali 08, contoh: 081234567890.';
+            } elseif($len_digits < $min_hp_digit || $len_digits > $max_hp_digit) {
+                // Cek panjang digit nomor HP
+                $field_errors['no_hp'][] = 'Nomor HP tidak valid.';
             }
         }
 

@@ -19,8 +19,7 @@ class User
 
     /**
      * Membuat ID user otomatis: U001, U002, U003, dst.
-     * Catatan: U001 sampai U005 dicadangkan untuk 5 akun admin yang dimasukkan manual,
-     * sehingga customer baru akan dimulai dari U006 ke atas.
+     * Admin dan customer memakai urutan ID yang sama. Pembeda keduanya ada di kolom id_role.
      */
     private function generateId()
     {
@@ -28,8 +27,6 @@ class User
         $lastId = $stmt->fetchColumn();
 
         $next = $lastId ? ((int) substr($lastId, 1)) + 1 : 1;
-        // U001 sampai U005 dicadangkan untuk 5 akun admin, jadi customer mulai dari U006
-        $next = max($next, 6);
         return 'U' . str_pad($next, 3, '0', STR_PAD_LEFT);
     }
 

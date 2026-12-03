@@ -85,9 +85,6 @@
         <!-- Card login admin -->
         <div class="auth-card admin-card">
             <div class="auth-header">
-                <span class="admin-badge">
-                    <i class="fa-solid fa-shield-halved"></i> Area Admin
-                </span>
                 <h1 class="auth-title">Admin Login</h1>
             </div>
 
