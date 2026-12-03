@@ -20,8 +20,6 @@ class dbConnection
      * Constructor: otomatis jalan saat membuat objek new dbConnection(...)
      * Parameter address, username, dan password punya nilai default,
      * jadi cukup panggil: new dbConnection('mahjong')
-     *
-     * Catatan AMPPS: kalau MySQL kamu pakai password 'mysql', ubah $password = 'mysql'
      */
     public function __construct($database = 'mahjong', $address = '127.0.0.1', $username = 'root', $password = '')
     {
