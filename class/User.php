@@ -131,4 +131,195 @@ class User
         session_unset();
         session_destroy();
     }
+
+    /**
+     * Ambil semua user beserta nama rolenya, urut berdasarkan ID (tanpa kolom password).
+     */
+    public function getAll()
+    {
+        $sql = "SELECT u.id_user, u.nama, u.email, u.no_telp, u.created_at, u.id_role, r.role
+                FROM users u
+                JOIN role r ON u.id_role = r.id_role
+                ORDER BY LENGTH(u.id_user) ASC, u.id_user ASC";
+        return $this->conn->query($sql)->fetchAll();
+    }
+
+    /**
+     * Ambil satu data user beserta nama rolenya berdasarkan id_user (tanpa kolom password).
+     */
+    public function getById($id_user)
+    {
+        $sql = "SELECT u.id_user, u.nama, u.email, u.no_telp, u.created_at, u.id_role, r.role
+                FROM users u
+                JOIN role r ON u.id_role = r.id_role
+                WHERE u.id_user = ?
+                LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([$id_user]);
+        return $stmt->fetch();
+    }
+
+    /**
+     * Ambil semua pilihan role dari tabel `role` untuk dropdown.
+     */
+    public function getAllRole()
+    {
+        return $this->conn->query("SELECT id_role, role FROM role ORDER BY id_role ASC")->fetchAll();
+    }
+
+    /**
+     * Hitung jumlah akun yang memiliki role admin.
+     */
+    private function countAdmin()
+    {
+        $sql = "SELECT COUNT(*)
+                FROM users u
+                JOIN role r ON u.id_role = r.id_role
+                WHERE r.role = 'admin'";
+        return (int) $this->conn->query($sql)->fetchColumn();
+    }
+
+    /**
+     * Hitung jumlah riwayat booking milik suatu user.
+     */
+    private function countBooking($id_user)
+    {
+        $stmt = $this->conn->prepare("SELECT COUNT(*) FROM booking WHERE id_user = ?");
+        $stmt->execute([$id_user]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Tambah user baru oleh admin (bisa memilih role admin atau customer).
+     */
+    public function create($nama, $email, $no_telp, $password, $id_role)
+    {
+        $nama = trim($nama);
+        $email = trim(strtolower($email));
+        $no_telp = preg_replace('/\D/', '', $no_telp);
+        $id_role = trim($id_role);
+
+        if ($nama === '' || $email === '' || $no_telp === '' || $password === '' || $id_role === '') {
+            return ['success' => false, 'message' => 'Semua field wajib diisi.'];
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => 'Email tidak valid.'];
+        }
+
+        // Pastikan id_role terdaftar di tabel role
+        $cekRole = $this->conn->prepare("SELECT id_role FROM role WHERE id_role = ? LIMIT 1");
+        $cekRole->execute([$id_role]);
+        if (!$cekRole->fetch()) {
+            return ['success' => false, 'message' => 'Role yang dipilih tidak valid.'];
+        }
+
+        // Cek apakah email atau no_telp sudah terdaftar
+        $cek = $this->conn->prepare("SELECT id_user FROM users WHERE email = ? OR no_telp = ? LIMIT 1");
+        $cek->execute([$email, $no_telp]);
+        if ($cek->fetch()) {
+            return ['success' => false, 'message' => 'Email atau nomor telepon sudah terdaftar.'];
+        }
+
+        $id_user = $this->generateId();
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $sql = "INSERT INTO users (id_user, nama, email, no_telp, password, id_role)
+                VALUES (?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([$id_user, $nama, $email, $no_telp, $password_hash, $id_role]);
+
+        return ['success' => true, 'message' => 'User baru berhasil ditambahkan.', 'id_user' => $id_user];
+    }
+
+    /**
+     * Ubah data user oleh admin. Password hanya diperbarui jika tidak kosong.
+     */
+    public function update($id_user, $nama, $email, $no_telp, $id_role, $password = null, $id_user_login = null)
+    {
+        $userLama = $this->getById($id_user);
+        if (!$userLama) {
+            return ['success' => false, 'message' => 'User tidak ditemukan.'];
+        }
+
+        $nama = trim($nama);
+        $email = trim(strtolower($email));
+        $no_telp = preg_replace('/\D/', '', $no_telp);
+        $id_role = trim($id_role);
+
+        if ($nama === '' || $email === '' || $no_telp === '' || $id_role === '') {
+            return ['success' => false, 'message' => 'Nama, email, nomor HP, dan role wajib diisi.'];
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => 'Email tidak valid.'];
+        }
+
+        // Pastikan id_role terdaftar di tabel role dan ambil nama rolenya
+        $cekRole = $this->conn->prepare("SELECT id_role, role FROM role WHERE id_role = ? LIMIT 1");
+        $cekRole->execute([$id_role]);
+        $roleBaru = $cekRole->fetch();
+        if (!$roleBaru) {
+            return ['success' => false, 'message' => 'Role yang dipilih tidak valid.'];
+        }
+
+        // Cegah admin mengubah role akunnya sendiri
+        if ($id_user === $id_user_login && $id_role !== $userLama['id_role']) {
+            return ['success' => false, 'message' => 'Anda tidak bisa mengubah role akun Anda sendiri.'];
+        }
+
+        // Pastikan minimal masih tersisa satu admin
+        if ($userLama['role'] === 'admin' && $roleBaru['role'] !== 'admin' && $this->countAdmin() <= 1) {
+            return ['success' => false, 'message' => 'Minimal harus ada satu admin.'];
+        }
+
+        // Cek apakah email atau no_telp sudah dipakai oleh user lain
+        $cek = $this->conn->prepare("SELECT id_user FROM users WHERE (email = ? OR no_telp = ?) AND id_user != ? LIMIT 1");
+        $cek->execute([$email, $no_telp, $id_user]);
+        if ($cek->fetch()) {
+            return ['success' => false, 'message' => 'Email atau nomor telepon sudah terdaftar.'];
+        }
+
+        // Update dengan atau tanpa password baru
+        if ($password !== null && $password !== '') {
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+            $sql = "UPDATE users SET nama = ?, email = ?, no_telp = ?, id_role = ?, password = ? WHERE id_user = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->execute([$nama, $email, $no_telp, $id_role, $password_hash, $id_user]);
+        } else {
+            $sql = "UPDATE users SET nama = ?, email = ?, no_telp = ?, id_role = ? WHERE id_user = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->execute([$nama, $email, $no_telp, $id_role, $id_user]);
+        }
+
+        return ['success' => true, 'message' => 'Data user berhasil diperbarui.'];
+    }
+
+    /**
+     * Hapus user oleh admin dengan pengecekan akun sendiri, admin terakhir, dan riwayat booking.
+     */
+    public function delete($id_user, $id_user_login)
+    {
+        $user = $this->getById($id_user);
+        if (!$user) {
+            return ['success' => false, 'message' => 'User tidak ditemukan.'];
+        }
+
+        if ($id_user === $id_user_login) {
+            return ['success' => false, 'message' => 'Anda tidak bisa menghapus akun Anda sendiri.'];
+        }
+
+        if ($user['role'] === 'admin' && $this->countAdmin() <= 1) {
+            return ['success' => false, 'message' => 'Minimal harus ada satu admin.'];
+        }
+
+        if ($this->countBooking($id_user) > 0) {
+            return ['success' => false, 'message' => 'User tidak bisa dihapus karena sudah memiliki riwayat booking.'];
+        }
+
+        $stmt = $this->conn->prepare("DELETE FROM users WHERE id_user = ?");
+        $stmt->execute([$id_user]);
+
+        return ['success' => true, 'message' => 'User berhasil dihapus.'];
+    }
 }

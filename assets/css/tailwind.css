@@ -1117,4 +1117,121 @@
   .btn-tutorial-back {
     @apply inline-flex items-center justify-center gap-2 border border-gold text-beige hover:bg-mahjong-red hover:text-white rounded-md px-6 h-12 text-sm font-semibold transition w-full sm:w-auto;
   }
+
+  /* 10. ADMIN (NAVBAR ADMIN, DASHBOARD, MANAJEMEN USER) */
+
+  /* label kecil penanda area admin di sebelah logo navbar */
+  .adm-nav-tag {
+    @apply text-xs font-semibold uppercase bg-mahjong-red text-gold border border-gold rounded px-2 py-0.5;
+  }
+
+  /* jarak atas dan bawah konten utama halaman admin */
+  .adm-main {
+    @apply py-8 md:py-12;
+  }
+
+  /* judul halaman admin */
+  .adm-title {
+    @apply font-heading text-2xl md:text-3xl font-bold text-burgundy mb-1;
+  }
+
+  /* subjudul halaman admin */
+  .adm-subtitle {
+    @apply text-sm text-gray-600 mb-6;
+  }
+
+  /* kartu putih pembungkus konten admin */
+  .adm-card {
+    @apply bg-white border border-gray-300 rounded-lg p-6 shadow-sm;
+  }
+
+  /* kisi kartu statistik dashboard: 1 kolom HP, 2 kolom tablet, 3 kolom laptop */
+  .adm-stat-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5;
+  }
+
+  /* satu kotak kartu statistik */
+  .adm-stat {
+    @apply bg-white border border-gray-300 rounded-lg p-6 shadow-sm flex flex-col gap-2;
+  }
+
+  /* label nama statistik */
+  .adm-stat-label {
+    @apply text-sm font-medium text-gray-600;
+  }
+
+  /* angka utama statistik */
+  .adm-stat-value {
+    @apply font-heading text-2xl md:text-3xl font-bold text-burgundy;
+  }
+
+  /* baris pencarian dan tombol tambah */
+  .adm-toolbar {
+    @apply flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5;
+  }
+
+  /* kolom input pencarian tabel */
+  .adm-search {
+    @apply w-full sm:max-w-xs h-11 px-3.5 text-sm bg-ivory border border-gray-300 rounded-md focus:outline-none focus:border-gold transition;
+  }
+
+  /* wadah tabel agar bisa digeser horizontal di layar kecil */
+  .adm-table-wrap {
+    @apply w-full overflow-x-auto;
+  }
+
+  /* tabel daftar data admin */
+  .adm-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  /* sel header tabel */
+  .adm-th {
+    @apply bg-burgundy text-beige font-semibold px-4 py-3 border-b border-gold whitespace-nowrap;
+  }
+
+  /* sel isi tabel */
+  .adm-td {
+    @apply px-4 py-3 border-b border-gray-200 text-gray-800 align-middle;
+  }
+
+  /* badge role admin */
+  .adm-badge-admin {
+    @apply inline-block text-xs font-semibold bg-burgundy text-gold border border-gold rounded-full px-3 py-0.5;
+  }
+
+  /* badge role customer */
+  .adm-badge-customer {
+    @apply inline-block text-xs font-semibold bg-beige text-burgundy rounded-full px-3 py-0.5;
+  }
+
+  /* dasar tombol kecil aksi admin */
+  .adm-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 h-9 text-xs font-semibold cursor-pointer transition;
+  }
+
+  /* tombol tambah data baru */
+  .adm-btn-add {
+    @apply inline-flex items-center justify-center gap-2 bg-mahjong-red text-white border border-gold hover:bg-crimson rounded-md px-4 h-11 text-sm font-semibold cursor-pointer transition;
+  }
+
+  /* tombol edit data */
+  .adm-btn-edit {
+    @apply bg-gold text-burgundy hover:bg-burgundy hover:text-white;
+  }
+
+  /* tombol hapus data berwarna merah */
+  .adm-btn-delete {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+
+  /* tombol batal / kembali */
+  .adm-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-gray-100 text-gray-800 border border-gray-300 hover:bg-gray-200 rounded-md px-5 h-12 text-sm font-semibold cursor-pointer transition;
+  }
+
+  /* kartu form tambah dan edit user dengan lebar terbatasi */
+  .adm-form-card {
+    @apply w-full max-w-xl bg-white border border-gray-300 rounded-lg p-6 md:p-8 shadow-sm;
+  }
 }
