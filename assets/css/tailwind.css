@@ -616,16 +616,6 @@
     @apply bg-mahjong-red text-white;
   }
 
-  /* tombol filter sistem bermain di section gelap */
-  .sys-filter-btn {
-    @apply bg-mahjong-red text-ivory hover:bg-crimson border border-gold rounded-md px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer;
-  }
-
-  /* status aktif tombol filter sistem bermain */
-  .sys-filter-btn.active {
-    @apply bg-gold text-burgundy font-bold hover:bg-gold hover:text-burgundy;
-  }
-
   /* --- Komponen Visual Tile SVG (renderMahjongTile & renderTileGroup) --- */
 
   /* pembungkus 1 tile beserta keterangan bawahnya */
@@ -1001,16 +991,6 @@
     @apply bg-beige/70 border border-gold rounded-xl p-4 text-xs sm:text-sm space-y-2;
   }
 
-  /* grid 3 poin ciri khas (dipakai di HKOS dan Riichi) */
-  .system-points-grid {
-    @apply grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs;
-  }
-
-  /* kotak poin ciri khas */
-  .system-point-item {
-    @apply bg-beige/60 border border-gold/60 rounded-lg p-3.5;
-  }
-
   /* daftar bullet ciri sistem */
   .system-bullet-list {
     @apply list-disc list-inside space-y-1.5 text-burgundy/90;
@@ -1061,38 +1041,6 @@
     @apply text-xs text-burgundy/80 mt-2.5;
   }
 
-  /* --- Bagian 5: Tabel Perbandingan & CTA Booking --- */
-
-  /* pembungkus tabel agar bisa digulir horizontal di HP */
-  .compare-table-wrap {
-    @apply overflow-x-auto bg-white border border-gold rounded-xl shadow-md mb-12;
-  }
-
-  /* tabel perbandingan sistem bermain */
-  .compare-table {
-    @apply w-full text-left border-collapse text-sm;
-  }
-
-  .compare-table thead tr {
-    @apply bg-burgundy text-gold font-heading;
-  }
-
-  .compare-table th {
-    @apply py-3.5 px-4 border-b border-gold;
-  }
-
-  .compare-table tbody {
-    @apply divide-y divide-gold/30 text-burgundy;
-  }
-
-  .compare-table tbody tr {
-    @apply hover:bg-beige/30 transition;
-  }
-
-  .compare-table td {
-    @apply py-3.5 px-4;
-  }
-
   /* kotak ajakan booking meja di bagian bawah tutorial */
   .tutorial-cta-box {
     @apply bg-burgundy border-2 border-gold rounded-2xl p-8 md:p-10 text-center text-ivory shadow-lg;
@@ -1132,12 +1080,12 @@
 
   /* judul halaman admin */
   .adm-title {
-    @apply font-heading text-2xl md:text-3xl font-bold text-burgundy mb-1;
+    @apply font-heading text-2xl md:text-3xl font-bold text-burgundy mb-1 text-center;
   }
 
   /* subjudul halaman admin */
   .adm-subtitle {
-    @apply text-sm text-gray-600 mb-6;
+    @apply text-sm text-gray-600 mb-6 text-center;
   }
 
   /* kartu putih pembungkus konten admin */
@@ -1230,8 +1178,276 @@
     @apply inline-flex items-center justify-center gap-2 bg-gray-100 text-gray-800 border border-gray-300 hover:bg-gray-200 rounded-md px-5 h-12 text-sm font-semibold cursor-pointer transition;
   }
 
-  /* kartu form tambah dan edit user dengan lebar terbatasi */
+  /* kartu form tambah dan edit admin dengan lebar terbatasi dan posisi tengah */
   .adm-form-card {
-    @apply w-full max-w-xl bg-white border border-gray-300 rounded-lg p-6 md:p-8 shadow-sm;
+    @apply w-full max-w-xl mx-auto bg-white border border-gray-300 rounded-lg p-6 md:p-8 shadow-sm;
+  }
+
+  /* ========================================================================
+     11. HALAMAN BOOKING (booking/form.php)
+     ======================================================================== */
+
+  /* tombol ikon keranjang tambahan khusus di navbar halaman booking */
+  .booking-cart-btn {
+    @apply relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-gold bg-burgundy text-gold hover:bg-mahjong-red hover:text-white cursor-pointer transition;
+  }
+
+  /* angka badge jumlah item keranjang di pojok ikon */
+  .booking-cart-badge {
+    @apply absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-gold text-burgundy text-[11px] font-bold flex items-center justify-center;
+  }
+
+  /* wadah utama halaman booking dengan ruang bawah untuk floating bar */
+  .booking-main {
+    @apply bg-ivory py-10 md:py-14 pb-28 min-h-[calc(100vh-14rem)];
+  }
+
+  /* judul dan subjudul halaman booking */
+  .booking-page-head {
+    @apply flex items-center gap-3 mb-6;
+  }
+
+  .booking-page-icon {
+    @apply w-10 h-10 rounded-full bg-mahjong-red border border-gold text-gold flex items-center justify-center text-base shrink-0;
+  }
+
+  .booking-page-title {
+    @apply font-heading text-2xl md:text-3xl font-bold text-burgundy;
+  }
+
+  .booking-page-subtitle {
+    @apply text-sm text-gray-600;
+  }
+
+  /* bar tanggal dan filter statis di bagian atas (inspirasi pilihan tanggal) */
+  .booking-topbar {
+    @apply bg-white border border-gold/60 rounded-xl p-4 shadow-sm mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4;
+  }
+
+  /* daftar tombol tanggal statis 7 hari */
+  .booking-date-list {
+    @apply flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0;
+  }
+
+  /* satu tombol pill tanggal */
+  .booking-date-pill {
+    @apply flex flex-col items-center justify-center min-w-[68px] px-3 py-2 rounded-lg border border-transparent text-gray-600 hover:bg-beige/60 hover:text-burgundy cursor-pointer transition shrink-0;
+  }
+
+  /* pill tanggal yang sedang dipilih */
+  .booking-date-pill.active {
+    @apply bg-mahjong-red text-white border-gold shadow-sm;
+  }
+
+  .booking-date-day {
+    @apply text-[11px] font-medium opacity-80;
+  }
+
+  .booking-date-num {
+    @apply text-xs sm:text-sm font-bold;
+  }
+
+  /* kelompok tombol kalender dan filter statis di sisi kanan topbar */
+  .booking-filter-group {
+    @apply flex flex-wrap items-center gap-2.5 lg:border-l lg:border-gold/40 lg:pl-4;
+  }
+
+  .booking-filter-chip {
+    @apply inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-gray-300 bg-ivory text-xs sm:text-sm font-medium text-burgundy hover:border-gold cursor-pointer transition;
+  }
+
+  /* daftar kartu meja mahjong */
+  .booking-table-list {
+    @apply flex flex-col gap-6;
+  }
+
+  /* satu kartu meja (tanpa gambar, langsung info meja + slot waktu) */
+  .booking-table-card {
+    @apply bg-white border border-gold/70 rounded-xl p-5 md:p-7 shadow-sm;
+  }
+
+  /* kepala kartu meja: nama meja + fasilitas di kiri, harga & status di kanan */
+  .booking-table-head {
+    @apply flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-gold/40;
+  }
+
+  .booking-table-title-row {
+    @apply flex flex-wrap items-center gap-2.5 mb-1;
+  }
+
+  .booking-table-name {
+    @apply font-heading text-xl md:text-2xl font-bold text-burgundy;
+  }
+
+  .booking-table-id {
+    @apply text-xs font-semibold bg-beige text-burgundy px-2.5 py-0.5 rounded;
+  }
+
+  /* keterangan fasilitas statis meja */
+  .booking-table-specs {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-gray-600 mt-2;
+  }
+
+  .booking-table-spec-item {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  .booking-table-spec-item i {
+    @apply text-mahjong-red;
+  }
+
+  /* area kanan header meja: status dan harga per meja */
+  .booking-table-right {
+    @apply flex flex-row md:flex-col items-center md:items-end justify-between gap-2 shrink-0;
+  }
+
+  .booking-table-price {
+    @apply font-heading text-xl md:text-2xl font-bold text-mahjong-red;
+  }
+
+  .booking-table-price-unit {
+    @apply text-xs font-body font-normal text-gray-500;
+  }
+
+  /* baris tombol buka/tutup jadwal tersedia */
+  .booking-schedule-bar {
+    @apply pt-4 flex flex-wrap items-center justify-between gap-3;
+  }
+
+  /* tombol merah marun "12 Jadwal Tersedia" */
+  .booking-toggle-btn {
+    @apply inline-flex items-center gap-2 bg-mahjong-red hover:bg-crimson text-white border border-gold rounded-md px-4 h-10 text-xs sm:text-sm font-semibold cursor-pointer transition;
+  }
+
+  .booking-toggle-btn i {
+    @apply transition-transform duration-200;
+  }
+
+  .booking-toggle-btn.collapsed i {
+    @apply -rotate-90;
+  }
+
+  /* pesan jika meja sedang Inactive atau Under Maintenance */
+  .booking-unavailable-note {
+    @apply inline-flex items-center gap-2 bg-beige/60 border border-gold/60 text-burgundy text-xs sm:text-sm font-medium px-4 py-2.5 rounded-md;
+  }
+
+  /* grid kotak-kotak slot jam (W001 - W012) */
+  .booking-slots-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 pt-4;
+  }
+
+  /* satu kotak slot jam yang bisa diklik */
+  .booking-slot-btn {
+    @apply relative flex flex-col items-center justify-center gap-1 rounded-lg border border-gray-300 bg-ivory px-3 py-3.5 text-center cursor-pointer hover:border-mahjong-red hover:bg-beige/40 transition select-none;
+  }
+
+  /* tampilan kotak slot jam saat dipilih user */
+  .booking-slot-btn.selected {
+    @apply border-2 border-dashed border-mahjong-red bg-beige/60;
+  }
+
+  /* tampilan kotak slot jika meja non-aktif atau jam sudah dibooking */
+  .booking-slot-btn.disabled {
+    @apply opacity-50 bg-gray-100 border-gray-200 cursor-not-allowed hover:border-gray-200 hover:bg-gray-100;
+  }
+
+  /* ikon centang di pojok kanan atas slot terpilih */
+  .booking-slot-check {
+    @apply hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-mahjong-red text-white text-[10px] items-center justify-center;
+  }
+
+  .booking-slot-btn.selected .booking-slot-check {
+    @apply flex;
+  }
+
+  .booking-slot-duration {
+    @apply text-[11px] text-gray-500 font-medium;
+  }
+
+  .booking-slot-time {
+    @apply text-sm font-bold text-burgundy;
+  }
+
+  .booking-slot-btn.selected .booking-slot-time {
+    @apply text-mahjong-red;
+  }
+
+  .booking-slot-status {
+    @apply text-[11px] font-medium text-gray-600;
+  }
+
+  .booking-slot-btn.selected .booking-slot-status {
+    @apply text-mahjong-red font-semibold;
+  }
+
+  /* bar melayang di bawah layar saat ada jadwal yang dipilih */
+  .booking-floating-bar {
+    @apply hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gold shadow-[0_-6px_20px_rgba(59,9,11,0.14)] py-3.5 z-40;
+  }
+
+  .booking-floating-bar.active {
+    @apply block;
+  }
+
+  .booking-floating-inner {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-3;
+  }
+
+  .booking-floating-summary {
+    @apply text-sm text-burgundy;
+  }
+
+  .booking-floating-actions {
+    @apply flex items-center justify-end gap-3;
+  }
+
+  .booking-btn-cancel {
+    @apply px-4 h-11 rounded-md text-sm font-semibold text-gray-700 hover:bg-gray-100 cursor-pointer transition;
+  }
+
+  .booking-btn-cart {
+    @apply inline-flex items-center justify-center gap-2 bg-mahjong-red hover:bg-crimson text-white border border-gold rounded-md px-5 h-11 text-sm font-semibold cursor-pointer transition;
+  }
+
+  /* modal keranjang booking saat ikon keranjang di navbar diklik */
+  .booking-modal-overlay {
+    @apply hidden fixed inset-0 bg-black/50 z-50 items-center justify-center p-4;
+  }
+
+  .booking-modal-overlay.active {
+    @apply flex;
+  }
+
+  .booking-modal-card {
+    @apply w-full max-w-lg bg-white border border-gold rounded-xl shadow-xl overflow-hidden;
+  }
+
+  .booking-modal-head {
+    @apply flex items-center justify-between px-6 py-4 bg-burgundy text-ivory border-b border-gold;
+  }
+
+  .booking-modal-title {
+    @apply font-heading text-lg font-bold text-gold flex items-center gap-2;
+  }
+
+  .booking-modal-close {
+    @apply text-beige hover:text-white text-lg cursor-pointer p-1;
+  }
+
+  .booking-modal-body {
+    @apply p-6 max-h-[60vh] overflow-y-auto flex flex-col gap-3;
+  }
+
+  .booking-cart-item {
+    @apply bg-ivory border border-gold/60 rounded-lg p-4 flex items-start justify-between gap-3;
+  }
+
+  .booking-cart-remove {
+    @apply text-red-600 hover:text-red-800 text-sm cursor-pointer p-1;
+  }
+
+  .booking-modal-foot {
+    @apply px-6 py-4 bg-beige/40 border-t border-gold/40 flex items-center justify-between gap-4;
   }
 }
