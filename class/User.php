@@ -322,4 +322,68 @@ class User
 
         return ['success' => true, 'message' => 'User berhasil dihapus.'];
     }
+
+    /**
+     * Perbarui data diri (nama, email, no_telp) milik user yang sedang login tanpa mengubah role atau password.
+     */
+    public function updateProfil($id_user, $nama, $email, $no_telp)
+    {
+        $userLama = $this->getById($id_user);
+        if (!$userLama) {
+            return ['success' => false, 'message' => 'User tidak ditemukan.'];
+        }
+
+        $nama = trim($nama);
+        $email = trim(strtolower($email));
+        $no_telp = preg_replace('/\D/', '', $no_telp);
+
+        if ($nama === '' || $email === '' || $no_telp === '') {
+            return ['success' => false, 'message' => 'Nama, email, dan nomor HP wajib diisi.'];
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => 'Email tidak valid.'];
+        }
+
+        // Cek apakah email atau no_telp sudah dipakai oleh user lain
+        $cek = $this->conn->prepare("SELECT id_user FROM users WHERE (email = ? OR no_telp = ?) AND id_user != ? LIMIT 1");
+        $cek->execute([$email, $no_telp, $id_user]);
+        if ($cek->fetch()) {
+            return ['success' => false, 'message' => 'Email atau nomor telepon sudah terdaftar.'];
+        }
+
+        $sql = "UPDATE users SET nama = ?, email = ?, no_telp = ? WHERE id_user = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([$nama, $email, $no_telp, $id_user]);
+
+        return ['success' => true, 'message' => 'Profil berhasil diperbarui.'];
+    }
+
+    /**
+     * Ganti password akun milik user yang sedang login dengan verifikasi password lama.
+     */
+    public function gantiPassword($id_user, $password_lama, $password_baru)
+    {
+        $stmt = $this->conn->prepare("SELECT password FROM users WHERE id_user = ? LIMIT 1");
+        $stmt->execute([$id_user]);
+        $hash = $stmt->fetchColumn();
+
+        if (!$hash) {
+            return ['success' => false, 'message' => 'User tidak ditemukan.'];
+        }
+
+        if (!password_verify($password_lama, $hash)) {
+            return ['success' => false, 'message' => 'Password lama salah.'];
+        }
+
+        if (password_verify($password_baru, $hash)) {
+            return ['success' => false, 'message' => 'Password baru tidak boleh sama dengan password lama.'];
+        }
+
+        $password_hash = password_hash($password_baru, PASSWORD_DEFAULT);
+        $update = $this->conn->prepare("UPDATE users SET password = ? WHERE id_user = ?");
+        $update->execute([$password_hash, $id_user]);
+
+        return ['success' => true, 'message' => 'Password berhasil diganti.'];
+    }
 }

@@ -1,8 +1,32 @@
 <?php
-    // Fungsi validasi input form tambah/edit user
-    function validasi_user($nama, $email, $no_hp, $password, $konfirmasi, $password_wajib) {
+    // Fungsi validasi password baru dan konfirmasi password
+    function validasi_password($password, $konfirmasi) {
         $min_password = 8;
         $max_password = 72;
+
+        $field_errors = [];
+
+        // Validasi password
+        if($password === '') {
+            $field_errors['password'][] = 'Password wajib diisi.';
+        } else {
+            if(mb_strlen($password) < $min_password || mb_strlen($password) > $max_password || !preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/\d/', $password)) {
+                $field_errors['password'][] = 'Password minimal 8 karakter, kombinasi huruf besar, huruf kecil, dan angka.';
+            }
+        }
+
+        // Validasi konfirmasi password
+        if($konfirmasi === '') {
+            $field_errors['konfirmasi'][] = 'Konfirmasi password wajib diisi.';
+        } elseif($konfirmasi !== $password) {
+            $field_errors['konfirmasi'][] = 'Konfirmasi password tidak sama.';
+        }
+
+        return $field_errors;
+    }
+
+    // Fungsi validasi input form tambah/edit user
+    function validasi_user($nama, $email, $no_hp, $password, $konfirmasi, $password_wajib) {
         $min_hp_digit = 10;
         $max_hp_digit = 13;
 
@@ -39,19 +63,9 @@
 
         // Validasi password (jika wajib atau jika diisi saat edit)
         if($password_wajib || $password !== '') {
-            if($password === '') {
-                $field_errors['password'][] = 'Password wajib diisi.';
-            } else {
-                if(mb_strlen($password) < $min_password || mb_strlen($password) > $max_password || !preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/\d/', $password)) {
-                    $field_errors['password'][] = 'Password minimal 8 karakter, kombinasi huruf besar, huruf kecil, dan angka.';
-                }
-            }
-
-            // Validasi konfirmasi password
-            if($konfirmasi === '') {
-                $field_errors['konfirmasi'][] = 'Konfirmasi password wajib diisi.';
-            } elseif($konfirmasi !== $password) {
-                $field_errors['konfirmasi'][] = 'Konfirmasi password tidak sama.';
+            $password_errors = validasi_password($password, $konfirmasi);
+            foreach($password_errors as $key => $msgs) {
+                $field_errors[$key] = $msgs;
             }
         }
 

@@ -1450,4 +1450,48 @@
   .booking-modal-foot {
     @apply px-6 py-4 bg-beige/40 border-t border-gold/40 flex items-center justify-between gap-4;
   }
+
+  /* ========================================================================
+     12. PROFIL PENGGUNA (profil.php)
+     ======================================================================== */
+
+  /* latar terang dan jarak atas bawah halaman profil */
+  .prf-main {
+    @apply bg-ivory py-10 md:py-14;
+  }
+
+  /* kartu ringkasan akun di bagian atas */
+  .prf-summary {
+    @apply bg-white border border-gray-300 rounded-lg p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6;
+  }
+
+  /* susun avatar inisial dan identitas di kiri */
+  .prf-summary-user {
+    @apply flex items-center gap-4;
+  }
+
+  /* lingkaran inisial nama pengguna */
+  .prf-avatar {
+    @apply w-16 h-16 rounded-full bg-burgundy border border-gold text-gold font-heading text-2xl font-bold flex items-center justify-center;
+  }
+
+  /* baris info ID dan tanggal bergabung */
+  .prf-info-row {
+    @apply flex flex-wrap items-center gap-3 text-xs text-gray-600;
+  }
+
+  /* kisi 1 kolom di HP, 2 kolom di laptop untuk form data diri dan ganti password */
+  .prf-grid {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+  }
+
+  /* kartu pembungkus tiap form di halaman profil */
+  .prf-card {
+    @apply bg-white border border-gray-300 rounded-lg p-6 shadow-sm;
+  }
+
+  /* judul tiap kartu form */
+  .prf-card-title {
+    @apply font-heading text-xl font-bold text-burgundy mb-4 pb-3 border-b border-gray-200;
+  }
 }
