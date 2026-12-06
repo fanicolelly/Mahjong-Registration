@@ -1136,6 +1136,11 @@
 
   /* 11. HALAMAN BOOKING (booking/form.php) */
 
+  /* wadah ikon keranjang dan tombol hamburger agar ikon keranjang tetap tampil di navbar atas HP & desktop */
+  .booking-nav-controls {
+    @apply flex items-center gap-2.5 ml-auto lg:ml-4;
+  }
+
   /* tombol ikon keranjang tambahan khusus di navbar halaman booking */
   .booking-cart-btn {
     @apply relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-gold bg-burgundy text-gold hover:bg-mahjong-red hover:text-white cursor-pointer transition;
@@ -1164,9 +1169,9 @@
     @apply text-sm text-gray-600;
   }
 
-  /* bar tanggal dan filter statis di bagian atas (inspirasi pilihan tanggal) */
+  /* bar tanggal dan filter di bagian atas (inspirasi pilihan tanggal) */
   .booking-topbar {
-    @apply bg-white border border-gold/60 rounded-xl p-4 shadow-sm mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4;
+    @apply relative bg-white border border-gold/60 rounded-xl p-4 shadow-sm mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4;
   }
 
   /* daftar tombol tanggal statis 7 hari */
@@ -1192,13 +1197,70 @@
     @apply text-xs sm:text-sm font-bold;
   }
 
-  /* kelompok tombol kalender dan filter statis di sisi kanan topbar */
+  /* kelompok tombol kalender dan filter di sisi kanan topbar */
   .booking-filter-group {
     @apply flex flex-wrap items-center gap-2.5 lg:border-l lg:border-gold/40 lg:pl-4;
   }
 
+  .booking-filter-wrap {
+    @apply sm:relative;
+  }
+
   .booking-filter-chip {
     @apply inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-gray-300 bg-ivory text-xs sm:text-sm font-medium text-burgundy hover:border-gold cursor-pointer transition;
+  }
+
+  .booking-filter-chip.active {
+    @apply bg-mahjong-red text-white border-gold;
+  }
+
+  /* panel dropdown filter rentang waktu */
+  .booking-filter-dropdown {
+    @apply hidden absolute inset-x-4 top-full mt-2 sm:inset-x-auto sm:right-0 sm:w-80 bg-white border border-gold rounded-xl shadow-xl p-4 z-40;
+  }
+
+  .booking-filter-dropdown.active {
+    @apply block;
+  }
+
+  .booking-filter-title {
+    @apply font-heading text-sm font-bold text-burgundy mb-2.5;
+  }
+
+  .booking-filter-presets {
+    @apply grid grid-cols-1 gap-1.5 mb-3;
+  }
+
+  .booking-filter-preset {
+    @apply w-full text-left px-3 py-2 rounded-md text-xs font-medium text-burgundy bg-ivory border border-gray-200 hover:border-gold cursor-pointer transition;
+  }
+
+  .booking-filter-preset.active {
+    @apply bg-mahjong-red text-white border-gold font-semibold;
+  }
+
+  .booking-filter-custom {
+    @apply pt-3 border-t border-gold/40 flex flex-col gap-2;
+  }
+
+  .booking-filter-selects {
+    @apply grid grid-cols-2 gap-2;
+  }
+
+  .booking-filter-select {
+    @apply h-9 px-2.5 text-xs bg-ivory border border-gray-300 rounded-md text-burgundy focus:outline-none focus:border-gold;
+  }
+
+  .booking-filter-actions {
+    @apply flex items-center justify-end gap-2 pt-1;
+  }
+
+  .booking-filter-reset {
+    @apply px-3 h-8 rounded-md text-xs font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer;
+  }
+
+  .booking-filter-apply {
+    @apply px-3.5 h-8 rounded-md text-xs font-semibold bg-mahjong-red hover:bg-crimson text-white cursor-pointer;
   }
 
   /* satu kartu meja (tanpa gambar, langsung info meja + slot waktu) */

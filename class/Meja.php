@@ -30,14 +30,14 @@ class Meja
     }
 
     /**
-     * READ: Ambil semua meja beserta statusnya (dipakai di Admin & tampilan list meja User).
-     * Ada kolom tambahan 'bisa_dibooking' (true jika SM001 / Active).
+     * Helper query daftar meja beserta nama status dan flag bisa_dibooking.
      */
-    public function getAll()
+    private function fetchMejaList($whereClause = '')
     {
         $sql = "SELECT m.*, sm.status_meja
                 FROM meja m
                 JOIN status_meja sm ON m.id_status_meja = sm.id_status_meja
+                {$whereClause}
                 ORDER BY LENGTH(m.id_meja) ASC, m.id_meja ASC";
         $rows = $this->conn->query($sql)->fetchAll();
 
@@ -45,6 +45,24 @@ class Meja
             $row['bisa_dibooking'] = ($row['id_status_meja'] === 'SM001');
         }
         return $rows;
+    }
+
+    /**
+     * READ: Ambil semua meja beserta statusnya (dipakai di Admin).
+     * Ada kolom tambahan 'bisa_dibooking' (true jika SM001 / Active).
+     */
+    public function getAll()
+    {
+        return $this->fetchMejaList();
+    }
+
+    /**
+     * READ (Customer): Ambil meja yang ditampilkan ke customer (Active & Under Maintenance).
+     * Meja berstatus Inactive ('SM002') tidak ditampilkan.
+     */
+    public function getVisibleForCustomer()
+    {
+        return $this->fetchMejaList("WHERE m.id_status_meja != 'SM002'");
     }
 
     /**

@@ -25,8 +25,9 @@
     $error_db    = '';
 
     try {
-        // Ambil daftar meja (beserta status & flag bisa_dibooking) dan daftar jam operasional dari database
-        $daftar_meja = $meja_model->getAll();
+        // Ambil daftar meja untuk customer (Active & Under Maintenance; meja Inactive disembunyikan)
+        // dan daftar jam operasional dari database
+        $daftar_meja = $meja_model->getVisibleForCustomer();
         $semua_waktu = $booking_model->getAllWaktu();
         // Catatan untuk tim: jika tanggal dari API/input sudah siap nanti,
         // bisa panggil $booking_model->getAvailableWaktu($id_meja, $tanggal_terpilih) per meja.
@@ -77,13 +78,6 @@
                     <span>Mahjong <span class="gold">House</span></span>
                 </a>
 
-                <!-- Tombol hamburger mobile -->
-                <button class="hamburger" id="navHamburger" aria-label="Menu navigasi">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-
                 <!-- Menu navigasi -->
                 <div class="nav-menu-container" id="navMenuContainer">
                     <ul class="nav-menu">
@@ -94,12 +88,6 @@
                     </ul>
 
                     <div class="nav-actions">
-                        <!-- Ikon Keranjang (hanya muncul di tampilan Booking) -->
-                        <button type="button" id="cartToggleBtn" class="booking-cart-btn" aria-label="Keranjang Booking">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                            <span id="cartBadgeCount" class="booking-cart-badge">0</span>
-                        </button>
-
                         <!-- Dropdown user login -->
                         <div class="user-dropdown">
                             <button type="button" class="user-toggle" id="userDropdownToggle">
@@ -126,6 +114,20 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Ikon Keranjang + Tombol Hamburger (ikon keranjang tetap tampil di navbar atas baik HP maupun desktop) -->
+                <div class="booking-nav-controls">
+                    <button type="button" id="cartToggleBtn" class="booking-cart-btn" aria-label="Keranjang Booking">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cartBadgeCount" class="booking-cart-badge">0</span>
+                    </button>
+
+                    <button class="hamburger" id="navHamburger" aria-label="Menu navigasi">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
             </nav>
         </div>
@@ -162,10 +164,50 @@
                         <i class="fa-regular fa-calendar"></i>
                         <span>Pilih Tanggal</span>
                     </button>
-                    <button type="button" class="booking-filter-chip" title="Filter waktu (statis)">
-                        <i class="fa-solid fa-sliders"></i>
-                        <span>Filter Waktu</span>
-                    </button>
+
+                    <!-- Filter Waktu Aktif -->
+                    <div class="booking-filter-wrap">
+                        <button type="button" id="filterWaktuBtn" class="booking-filter-chip">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span id="filterWaktuLabel">Filter Waktu</span>
+                        </button>
+
+                        <div id="filterWaktuDropdown" class="booking-filter-dropdown">
+                            <div class="booking-filter-title">Filter Rentang Waktu</div>
+                            <div class="booking-filter-presets">
+                                <button type="button" class="booking-filter-preset active" data-start="00:00" data-end="24:00" data-label="Filter Waktu">Semua Waktu (10:00 - 22:00)</button>
+                                <button type="button" class="booking-filter-preset" data-start="10:00" data-end="14:00" data-label="10:00 - 14:00">Pagi – Siang (10:00 - 14:00)</button>
+                                <button type="button" class="booking-filter-preset" data-start="14:00" data-end="18:00" data-label="14:00 - 18:00">Siang – Sore (14:00 - 18:00)</button>
+                                <button type="button" class="booking-filter-preset" data-start="18:00" data-end="22:00" data-label="18:00 - 22:00">Malam (18:00 - 22:00)</button>
+                            </div>
+
+                            <div class="booking-filter-custom">
+                                <span class="text-xs font-semibold text-gray-600">Atau pilih rentang jam sendiri:</span>
+                                <div class="booking-filter-selects">
+                                    <select id="filterJamMulai" class="booking-filter-select" aria-label="Jam mulai">
+                                        <?php foreach($semua_waktu as $slot) { ?>
+                                            <?php $jm = substr($slot['waktu_mulai'], 0, 5); ?>
+                                            <option value="<?php echo htmlspecialchars($jm, ENT_QUOTES, 'UTF-8'); ?>"<?php echo $jm === '10:00' ? ' selected' : ''; ?>>
+                                                <?php echo htmlspecialchars($jm, ENT_QUOTES, 'UTF-8'); ?>
+                                            </option>
+                                        <?php } ?>
+                                    </select>
+                                    <select id="filterJamSelesai" class="booking-filter-select" aria-label="Jam selesai">
+                                        <?php foreach($semua_waktu as $slot) { ?>
+                                            <?php $js = substr($slot['waktu_selesai'], 0, 5); ?>
+                                            <option value="<?php echo htmlspecialchars($js, ENT_QUOTES, 'UTF-8'); ?>"<?php echo $js === '22:00' ? ' selected' : ''; ?>>
+                                                <?php echo htmlspecialchars($js, ENT_QUOTES, 'UTF-8'); ?>
+                                            </option>
+                                        <?php } ?>
+                                    </select>
+                                </div>
+                                <div class="booking-filter-actions">
+                                    <button type="button" id="filterWaktuReset" class="booking-filter-reset">Reset</button>
+                                    <button type="button" id="filterWaktuApply" class="booking-filter-apply">Terapkan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -226,7 +268,7 @@
                             <div class="booking-schedule-bar">
                                 <?php if($bisa_dibook) { ?>
                                     <button type="button" class="booking-toggle-btn" data-target="<?php echo htmlspecialchars($grid_id, ENT_QUOTES, 'UTF-8'); ?>">
-                                        <span><?php echo $jumlah_slot; ?> Jadwal Tersedia</span>
+                                        <span><span class="booking-toggle-count"><?php echo $jumlah_slot; ?></span> Jadwal Tersedia</span>
                                         <i class="fa-solid fa-chevron-down"></i>
                                     </button>
                                     <span class="text-xs text-gray-500">Klik kotak jam untuk memilih, klik lagi untuk membatalkan.</span>
@@ -256,6 +298,8 @@
                                                     data-meja-nama="<?php echo htmlspecialchars($meja['nama_meja'], ENT_QUOTES, 'UTF-8'); ?>"
                                                     data-harga="<?php echo htmlspecialchars((string) (float) $meja['harga'], ENT_QUOTES, 'UTF-8'); ?>"
                                                     data-waktu-id="<?php echo htmlspecialchars($slot['id_waktu'], ENT_QUOTES, 'UTF-8'); ?>"
+                                                    data-waktu-mulai="<?php echo htmlspecialchars($jam_mulai, ENT_QUOTES, 'UTF-8'); ?>"
+                                                    data-waktu-selesai="<?php echo htmlspecialchars($jam_selesai, ENT_QUOTES, 'UTF-8'); ?>"
                                                     data-waktu-label="<?php echo htmlspecialchars($label_jam, ENT_QUOTES, 'UTF-8'); ?>">
                                                 <span class="booking-slot-check"><i class="fa-solid fa-check"></i></span>
                                                 <span class="booking-slot-duration">60 Menit</span>
@@ -263,6 +307,7 @@
                                                 <span class="booking-slot-status">Tersedia</span>
                                             </button>
                                         <?php } ?>
+                                        <p class="booking-slots-empty text-sm text-gray-500 col-span-full" style="display: none;">Tidak ada jadwal pada rentang waktu yang dipilih.</p>
                                     <?php } ?>
                                 </div>
                             <?php } ?>

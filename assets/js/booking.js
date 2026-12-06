@@ -6,11 +6,22 @@ document.addEventListener("DOMContentLoaded", function () {
     var datePills = document.querySelectorAll(".booking-date-pill");
     var toggleButtons = document.querySelectorAll(".booking-toggle-btn");
     var slotButtons = document.querySelectorAll(".booking-slot-btn:not(.disabled)");
+    var footerEl = document.querySelector(".footer");
 
     var floatingBar = document.getElementById("bookingFloatingBar");
     var floatingSummary = document.getElementById("bookingFloatingSummary");
     var btnCancelSelection = document.getElementById("btnCancelSelection");
     var btnAddToCart = document.getElementById("btnAddToCart");
+
+    // Elemen Filter Waktu
+    var filterWaktuBtn = document.getElementById("filterWaktuBtn");
+    var filterWaktuLabel = document.getElementById("filterWaktuLabel");
+    var filterWaktuDropdown = document.getElementById("filterWaktuDropdown");
+    var filterPresets = document.querySelectorAll(".booking-filter-preset");
+    var filterJamMulai = document.getElementById("filterJamMulai");
+    var filterJamSelesai = document.getElementById("filterJamSelesai");
+    var filterWaktuApply = document.getElementById("filterWaktuApply");
+    var filterWaktuReset = document.getElementById("filterWaktuReset");
 
     var cartToggleBtn = document.getElementById("cartToggleBtn");
     var cartBadgeCount = document.getElementById("cartBadgeCount");
@@ -45,7 +56,122 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // 2. Buka / tutup daftar jadwal di setiap kartu meja
+    // 2. Filter Waktu (preset rentang & jam custom)
+    function applyTimeFilter(startTime, endTime, labelText) {
+        var tableCards = document.querySelectorAll(".booking-table-card");
+
+        tableCards.forEach(function (card) {
+            var slots = card.querySelectorAll(".booking-slot-btn");
+            if (slots.length === 0) {
+                return;
+            }
+
+            var visibleCount = 0;
+            slots.forEach(function (slot) {
+                var mulai = slot.getAttribute("data-waktu-mulai") || "";
+                var selesai = slot.getAttribute("data-waktu-selesai") || "";
+                var cocok = (mulai >= startTime && selesai <= endTime);
+
+                slot.style.display = cocok ? "" : "none";
+                if (cocok) {
+                    visibleCount++;
+                }
+            });
+
+            var countSpan = card.querySelector(".booking-toggle-count");
+            if (countSpan) {
+                countSpan.textContent = String(visibleCount);
+            }
+
+            var emptyMsg = card.querySelector(".booking-slots-empty");
+            if (emptyMsg) {
+                emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        });
+
+        var isDefault = (startTime === "00:00" && endTime === "24:00");
+        if (filterWaktuBtn) {
+            filterWaktuBtn.classList.toggle("active", !isDefault);
+        }
+        if (filterWaktuLabel) {
+            filterWaktuLabel.textContent = isDefault ? "Filter Waktu" : labelText;
+        }
+    }
+
+    if (filterWaktuBtn && filterWaktuDropdown) {
+        filterWaktuBtn.addEventListener("click", function (event) {
+            event.stopPropagation();
+            filterWaktuDropdown.classList.toggle("active");
+        });
+
+        filterWaktuDropdown.addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+
+        document.addEventListener("click", function () {
+            filterWaktuDropdown.classList.remove("active");
+        });
+    }
+
+    filterPresets.forEach(function (preset) {
+        preset.addEventListener("click", function () {
+            var start = preset.getAttribute("data-start");
+            var end = preset.getAttribute("data-end");
+            var label = preset.getAttribute("data-label");
+
+            filterPresets.forEach(function (p) {
+                p.classList.remove("active");
+            });
+            preset.classList.add("active");
+
+            applyTimeFilter(start, end, label);
+            if (filterWaktuDropdown) {
+                filterWaktuDropdown.classList.remove("active");
+            }
+        });
+    });
+
+    if (filterWaktuApply && filterJamMulai && filterJamSelesai) {
+        filterWaktuApply.addEventListener("click", function () {
+            var start = filterJamMulai.value;
+            var end = filterJamSelesai.value;
+
+            if (start >= end) {
+                alert("Jam selesai harus lebih besar dari jam mulai.");
+                return;
+            }
+
+            filterPresets.forEach(function (p) {
+                p.classList.remove("active");
+            });
+
+            applyTimeFilter(start, end, start + " - " + end);
+            if (filterWaktuDropdown) {
+                filterWaktuDropdown.classList.remove("active");
+            }
+        });
+    }
+
+    if (filterWaktuReset) {
+        filterWaktuReset.addEventListener("click", function () {
+            if (filterJamMulai) {
+                filterJamMulai.selectedIndex = 0;
+            }
+            if (filterJamSelesai) {
+                filterJamSelesai.selectedIndex = filterJamSelesai.options.length - 1;
+            }
+            filterPresets.forEach(function (p, idx) {
+                p.classList.toggle("active", idx === 0);
+            });
+
+            applyTimeFilter("00:00", "24:00", "Filter Waktu");
+            if (filterWaktuDropdown) {
+                filterWaktuDropdown.classList.remove("active");
+            }
+        });
+    }
+
+    // 3. Buka / tutup daftar jadwal di setiap kartu meja
     toggleButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
             var targetId = btn.getAttribute("data-target");
@@ -59,7 +185,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // 3. Klik kotak jadwal untuk memilih / membatalkan pilihan
+    // 4. Klik kotak jadwal untuk memilih / membatalkan pilihan
     slotButtons.forEach(function (slot) {
         slot.addEventListener("click", function () {
             var statusLabel = slot.querySelector(".booking-slot-status");
@@ -78,6 +204,18 @@ document.addEventListener("DOMContentLoaded", function () {
         return Array.prototype.slice.call(document.querySelectorAll(".booking-slot-btn.selected"));
     }
 
+    // Sesuaikan ruang bawah footer agar tidak tertutupi floating bar saat discroll mentok bawah
+    function syncFooterPadding() {
+        if (!footerEl || !floatingBar) {
+            return;
+        }
+        if (floatingBar.classList.contains("active")) {
+            footerEl.style.paddingBottom = (floatingBar.offsetHeight + 40) + "px";
+        } else {
+            footerEl.style.paddingBottom = "";
+        }
+    }
+
     function updateFloatingBar() {
         var selected = getSelectedSlots();
 
@@ -87,6 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (selected.length === 0) {
             floatingBar.classList.remove("active");
+            syncFooterPadding();
             return;
         }
 
@@ -106,7 +245,10 @@ document.addEventListener("DOMContentLoaded", function () {
             "<strong>" + escapeHtml(tableNames.join(", ")) + "</strong> &bull; Terpilih <strong>" +
             selected.length + " jam</strong> &bull; Estimasi <strong>" + formatRupiah(totalHarga) + "</strong>";
         floatingBar.classList.add("active");
+        syncFooterPadding();
     }
+
+    window.addEventListener("resize", syncFooterPadding);
 
     // Hapus semua pilihan slot aktif (saat klik Batal atau setelah masuk keranjang)
     function clearSelection() {
@@ -124,7 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
         btnCancelSelection.addEventListener("click", clearSelection);
     }
 
-    // 4. Tambah slot terpilih ke keranjang booking (statis di browser)
+    // 5. Tambah slot terpilih ke keranjang booking (statis di browser)
     if (btnAddToCart) {
         btnAddToCart.addEventListener("click", function () {
             var selected = getSelectedSlots();
@@ -184,7 +326,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 5. Render badge dan isi modal keranjang
+    // 6. Render badge dan isi modal keranjang
     function renderCart() {
         var totalSlots = 0;
         var grandTotal = 0;
