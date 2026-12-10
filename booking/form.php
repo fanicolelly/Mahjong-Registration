@@ -1,4 +1,7 @@
 <?php
+    // Set zona waktu WIB agar tanggal hari ini akurat untuk Indonesia
+    date_default_timezone_set('Asia/Jakarta');
+
     // Wajib login untuk mengakses halaman booking (mengarahkan ke login.php?pesan=harus_login jika belum login)
     require_once("../includes/auth_check.php");
     wajib_login('../');
@@ -7,7 +10,7 @@
     $user_name = $_SESSION['nama'] ?? '';
     $user_role = $_SESSION['role'] ?? 'customer';
 
-    // Muat koneksi dan class Meja & Booking (hanya untuk mengambil daftar meja & master jadwal waktu dari DB)
+    // Muat koneksi dan class Meja & Booking
     require_once("../config/connection.php");
     require_once("../class/Meja.php");
     require_once("../class/Booking.php");
@@ -24,27 +27,70 @@
     $semua_waktu = [];
     $error_db    = '';
 
+    // Tanggal aktif (default hari ini; dibatasi tepat 2 minggu = 14 hari dari hari ini)
+    $tanggal_hari_ini = date('Y-m-d');
+    $tanggal_maksimal = (new DateTime($tanggal_hari_ini))->modify('+13 days')->format('Y-m-d');
+    $tanggal_aktif    = trim($_GET['tanggal'] ?? $tanggal_hari_ini);
+    $parsed_tgl       = DateTime::createFromFormat('Y-m-d', $tanggal_aktif);
+    if (!$parsed_tgl || $parsed_tgl->format('Y-m-d') !== $tanggal_aktif || $tanggal_aktif < $tanggal_hari_ini || $tanggal_aktif > $tanggal_maksimal) {
+        $tanggal_aktif = $tanggal_hari_ini;
+        $parsed_tgl    = new DateTime($tanggal_hari_ini);
+    }
+
+    $hari_singkat  = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    $hari_panjang  = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    $bulan_singkat = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $bulan_panjang = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    $w_aktif = (int) $parsed_tgl->format('w');
+    $d_aktif = (int) $parsed_tgl->format('j');
+    $m_aktif = (int) $parsed_tgl->format('n');
+    $y_aktif = $parsed_tgl->format('Y');
+
+    $label_tanggal_aktif   = $hari_singkat[$w_aktif] . ', ' . $d_aktif . ' ' . $bulan_singkat[$m_aktif] . ' ' . $y_aktif;
+    $label_tanggal_lengkap = $hari_panjang[$w_aktif] . ', ' . $d_aktif . ' ' . $bulan_panjang[$m_aktif] . ' ' . $y_aktif;
+
+    // Susun 14 hari (2 minggu penuh: minggu 0 = hari 0..6, minggu 1 = hari 7..13)
+    $today_dt      = new DateTime($tanggal_hari_ini);
+    $diff_days     = (int) $today_dt->diff($parsed_tgl)->format('%r%a');
+    $minggu_aktif  = ($diff_days >= 7) ? 1 : 0;
+    $tanggal_cepat = [];
+    for ($i = 0; $i < 14; $i++) {
+        $cur = clone $today_dt;
+        $cur->modify('+' . $i . ' days');
+        $iso = $cur->format('Y-m-d');
+        $cw  = (int) $cur->format('w');
+        $cd  = (int) $cur->format('j');
+        $cm  = (int) $cur->format('n');
+        $cy  = $cur->format('Y');
+
+        $tanggal_cepat[] = [
+            'iso'    => $iso,
+            'hari'   => ($iso === $tanggal_hari_ini) ? 'Hari Ini' : $hari_singkat[$cw],
+            'tgl'    => $cd . ' ' . $bulan_singkat[$cm],
+            'label'  => $hari_singkat[$cw] . ', ' . $cd . ' ' . $bulan_singkat[$cm] . ' ' . $cy,
+            'week'   => ($i < 7) ? 0 : 1,
+            'active' => ($iso === $tanggal_aktif),
+        ];
+    }
+
     try {
         // Ambil daftar meja untuk customer (Active & Under Maintenance; meja Inactive disembunyikan)
-        // dan daftar jam operasional dari database
         $daftar_meja = $meja_model->getVisibleForCustomer();
         $semua_waktu = $booking_model->getAllWaktu();
-        // Catatan untuk tim: jika tanggal dari API/input sudah siap nanti,
-        // bisa panggil $booking_model->getAvailableWaktu($id_meja, $tanggal_terpilih) per meja.
+
+        // Ambil ketersediaan slot per meja berdasarkan tanggal aktif
+        foreach ($daftar_meja as &$meja_item) {
+            if (!empty($meja_item['bisa_dibooking'])) {
+                $meja_item['jadwal'] = $booking_model->getAvailableWaktu($meja_item['id_meja'], $tanggal_aktif);
+            } else {
+                $meja_item['jadwal'] = [];
+            }
+        }
+        unset($meja_item);
     } catch(PDOException $e) {
         $error_db = 'Terjadi kesalahan saat memuat data meja dan jadwal.';
     }
-
-    // Pilihan tanggal statis sementara (tanpa API tanggal, nanti disambungkan oleh tim)
-    $tanggal_statis = [
-        ['hari' => 'Jum', 'tgl' => '5 Des',  'label' => 'Jum, 5 Des'],
-        ['hari' => 'Sab', 'tgl' => '6 Des',  'label' => 'Sab, 6 Des'],
-        ['hari' => 'Min', 'tgl' => '7 Des',  'label' => 'Min, 7 Des'],
-        ['hari' => 'Sen', 'tgl' => '8 Des',  'label' => 'Sen, 8 Des'],
-        ['hari' => 'Sel', 'tgl' => '9 Des',  'label' => 'Sel, 9 Des'],
-        ['hari' => 'Rab', 'tgl' => '10 Des', 'label' => 'Rab, 10 Des'],
-        ['hari' => 'Kam', 'tgl' => '11 Des', 'label' => 'Kam, 11 Des'],
-    ];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -148,22 +194,83 @@
                 </div>
             </div>
 
-            <!-- Bar Tanggal & Filter Statis (tanpa API, sementara statis) -->
-            <div class="booking-topbar">
-                <div class="booking-date-list">
-                    <?php foreach($tanggal_statis as $index => $tgl) { ?>
-                        <button type="button" class="booking-date-pill<?php echo $index === 0 ? ' active' : ''; ?>" data-date-label="<?php echo htmlspecialchars($tgl['label'], ENT_QUOTES, 'UTF-8'); ?>">
-                            <span class="booking-date-day"><?php echo htmlspecialchars($tgl['hari'], ENT_QUOTES, 'UTF-8'); ?></span>
-                            <span class="booking-date-num"><?php echo htmlspecialchars($tgl['tgl'], ENT_QUOTES, 'UTF-8'); ?></span>
-                        </button>
-                    <?php } ?>
+            <!-- Bar Tanggal (dinamis lewat API, navigasi per minggu pakai panah) & Filter Waktu -->
+            <div class="booking-topbar"
+                 id="bookingTopbar"
+                 data-today="<?php echo htmlspecialchars($tanggal_hari_ini, ENT_QUOTES, 'UTF-8'); ?>"
+                 data-max-date="<?php echo htmlspecialchars($tanggal_maksimal, ENT_QUOTES, 'UTF-8'); ?>"
+                 data-selected-date="<?php echo htmlspecialchars($tanggal_aktif, ENT_QUOTES, 'UTF-8'); ?>"
+                 data-selected-label="<?php echo htmlspecialchars($label_tanggal_aktif, ENT_QUOTES, 'UTF-8'); ?>"
+                 data-active-week="<?php echo $minggu_aktif; ?>">
+                <div class="booking-week-wrap">
+                    <button type="button" id="btnWeekPrev" class="booking-week-arrow" aria-label="Minggu sebelumnya"<?php echo $minggu_aktif === 0 ? ' disabled' : ''; ?>>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="booking-date-list" id="bookingDateList">
+                        <?php foreach($tanggal_cepat as $tgl) { ?>
+                            <?php $sembunyi = ($tgl['week'] !== $minggu_aktif); ?>
+                            <button type="button"
+                                    class="booking-date-pill<?php echo $tgl['active'] ? ' active' : ''; ?><?php echo $sembunyi ? ' week-hidden' : ''; ?>"
+                                    data-week="<?php echo $tgl['week']; ?>"
+                                    data-date-iso="<?php echo htmlspecialchars($tgl['iso'], ENT_QUOTES, 'UTF-8'); ?>"
+                                    data-date-label="<?php echo htmlspecialchars($tgl['label'], ENT_QUOTES, 'UTF-8'); ?>">
+                                <span class="booking-date-day"><?php echo htmlspecialchars($tgl['hari'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                <span class="booking-date-num"><?php echo htmlspecialchars($tgl['tgl'], ENT_QUOTES, 'UTF-8'); ?></span>
+                            </button>
+                        <?php } ?>
+                    </div>
+
+                    <button type="button" id="btnWeekNext" class="booking-week-arrow" aria-label="Minggu berikutnya"<?php echo $minggu_aktif === 1 ? ' disabled' : ''; ?>>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
                 </div>
 
                 <div class="booking-filter-group">
-                    <button type="button" class="booking-filter-chip" title="Kalender tanggal (statis)">
-                        <i class="fa-regular fa-calendar"></i>
-                        <span>Pilih Tanggal</span>
-                    </button>
+                    <!-- Tombol Kalender Interaktif -->
+                    <div class="booking-filter-wrap">
+                        <button type="button" id="btnPilihTanggal" class="booking-filter-chip">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span id="pilihTanggalLabel"><?php echo htmlspecialchars($label_tanggal_aktif, ENT_QUOTES, 'UTF-8'); ?></span>
+                        </button>
+
+                        <div id="calendarDropdown" class="booking-cal-dropdown">
+                            <div class="booking-cal-header">
+                                <span id="calendarMonthTitle" class="booking-cal-month"></span>
+                                <div class="booking-cal-nav">
+                                    <button type="button" id="calTodayBtn" class="booking-cal-today-btn">Hari Ini</button>
+                                    <button type="button" id="calPrevMonth" class="booking-cal-nav-btn" aria-label="Bulan sebelumnya">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                    <button type="button" id="calNextMonth" class="booking-cal-nav-btn" aria-label="Bulan berikutnya">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="booking-cal-body">
+                                <div class="booking-cal-weekdays">
+                                    <span class="booking-cal-weekday-sun">Min</span>
+                                    <span>Sen</span>
+                                    <span>Sel</span>
+                                    <span>Rab</span>
+                                    <span>Kam</span>
+                                    <span>Jum</span>
+                                    <span>Sab</span>
+                                </div>
+                                <div id="calendarGrid" class="booking-cal-grid"></div>
+                                <p class="booking-cal-limit-note">Booking hanya tersedia maksimal 2 minggu dari hari ini.</p>
+                            </div>
+
+                            <div class="booking-cal-footer">
+                                <div class="booking-cal-selected-info">
+                                    <strong id="calendarSelectedInfo"><?php echo htmlspecialchars($label_tanggal_lengkap, ENT_QUOTES, 'UTF-8'); ?></strong>
+                                    <span id="calendarHolidayTag" class="booking-cal-holiday-tag" style="display: none;"></span>
+                                </div>
+                                <button type="button" id="btnTutupCalendar" class="booking-cal-close">Tutup</button>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- Filter Waktu Aktif -->
                     <div class="booking-filter-wrap">
@@ -228,11 +335,17 @@
                     <?php foreach($daftar_meja as $meja) { ?>
                         <?php
                             $bisa_dibook  = !empty($meja['bisa_dibooking']);
+                            $jadwal_meja  = !empty($meja['jadwal']) ? $meja['jadwal'] : [];
                             $grid_id      = 'jadwal-' . preg_replace('/[^a-zA-Z0-9_-]/', '', $meja['id_meja']);
                             $harga_format = 'Rp ' . number_format((float) $meja['harga'], 0, ',', '.');
-                            $jumlah_slot  = count($semua_waktu);
+                            $jumlah_slot  = 0;
+                            foreach ($jadwal_meja as $s) {
+                                if (!empty($s['tersedia'])) {
+                                    $jumlah_slot++;
+                                }
+                            }
                         ?>
-                        <section class="booking-table-card">
+                        <section class="booking-table-card" data-card-meja-id="<?php echo htmlspecialchars($meja['id_meja'], ENT_QUOTES, 'UTF-8'); ?>">
                             <!-- Header Kartu Meja (tanpa gambar, nama & harga sesuai DB meja) -->
                             <div class="booking-table-head">
                                 <div>
@@ -283,17 +396,19 @@
                             <!-- Grid Slot Waktu dari Database `waktu` (hanya muncul interaktif jika meja Active) -->
                             <?php if($bisa_dibook) { ?>
                                 <div class="booking-slots-grid" id="<?php echo htmlspecialchars($grid_id, ENT_QUOTES, 'UTF-8'); ?>">
-                                    <?php if(empty($semua_waktu)) { ?>
+                                    <?php if(empty($jadwal_meja)) { ?>
                                         <p class="text-sm text-gray-500 col-span-full">Belum ada data jadwal waktu.</p>
                                     <?php } else { ?>
-                                        <?php foreach($semua_waktu as $slot) { ?>
+                                        <?php foreach($jadwal_meja as $slot) { ?>
                                             <?php
                                                 $jam_mulai   = substr($slot['waktu_mulai'], 0, 5);
                                                 $jam_selesai = substr($slot['waktu_selesai'], 0, 5);
                                                 $label_jam   = $jam_mulai . ' - ' . $jam_selesai;
+                                                $tersedia    = !empty($slot['tersedia']);
                                             ?>
                                             <button type="button"
-                                                    class="booking-slot-btn"
+                                                    class="booking-slot-btn<?php echo !$tersedia ? ' disabled' : ''; ?>"
+                                                    <?php echo !$tersedia ? 'disabled' : ''; ?>
                                                     data-meja-id="<?php echo htmlspecialchars($meja['id_meja'], ENT_QUOTES, 'UTF-8'); ?>"
                                                     data-meja-nama="<?php echo htmlspecialchars($meja['nama_meja'], ENT_QUOTES, 'UTF-8'); ?>"
                                                     data-harga="<?php echo htmlspecialchars((string) (float) $meja['harga'], ENT_QUOTES, 'UTF-8'); ?>"
@@ -304,7 +419,7 @@
                                                 <span class="booking-slot-check"><i class="fa-solid fa-check"></i></span>
                                                 <span class="booking-slot-duration">60 Menit</span>
                                                 <span class="booking-slot-time"><?php echo htmlspecialchars($label_jam, ENT_QUOTES, 'UTF-8'); ?></span>
-                                                <span class="booking-slot-status">Tersedia</span>
+                                                <span class="booking-slot-status"><?php echo $tersedia ? 'Tersedia' : 'Sudah Dibook'; ?></span>
                                             </button>
                                         <?php } ?>
                                         <p class="booking-slots-empty text-sm text-gray-500 col-span-full" style="display: none;">Tidak ada jadwal pada rentang waktu yang dipilih.</p>

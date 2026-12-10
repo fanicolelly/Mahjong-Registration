@@ -1174,14 +1174,29 @@
     @apply relative bg-white border border-gold/60 rounded-xl p-4 shadow-sm mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4;
   }
 
-  /* daftar tombol tanggal statis 7 hari */
+  /* wadah navigasi minggu (< 7 hari >) mengisi penuh lebar kiri topbar */
+  .booking-week-wrap {
+    @apply flex-1 min-w-0 flex items-center gap-2;
+  }
+
+  /* tombol panah ganti minggu (minggu 1 <-> minggu 2) */
+  .booking-week-arrow {
+    @apply w-9 h-11 rounded-lg border border-gold/60 bg-ivory hover:bg-beige text-burgundy flex items-center justify-center text-xs cursor-pointer transition shrink-0 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-ivory;
+  }
+
+  /* daftar 7 tombol tanggal per minggu (penuh 7 kolom di tablet/desktop, rapi tanpa scrollbar desktop) */
   .booking-date-list {
-    @apply flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0;
+    @apply flex-1 min-w-0 flex sm:grid sm:grid-cols-7 items-center gap-1.5 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0;
   }
 
   /* satu tombol pill tanggal */
   .booking-date-pill {
-    @apply flex flex-col items-center justify-center min-w-[68px] px-3 py-2 rounded-lg border border-transparent text-gray-600 hover:bg-beige/60 hover:text-burgundy cursor-pointer transition shrink-0;
+    @apply flex flex-col items-center justify-center min-w-[68px] sm:min-w-0 px-2 py-2 rounded-lg border border-transparent text-gray-600 hover:bg-beige/60 hover:text-burgundy cursor-pointer transition shrink-0;
+  }
+
+  /* sembunyikan tanggal milik minggu yang tidak aktif */
+  .booking-date-pill.week-hidden {
+    @apply hidden;
   }
 
   /* pill tanggal yang sedang dipilih */
@@ -1261,6 +1276,104 @@
 
   .booking-filter-apply {
     @apply px-3.5 h-8 rounded-md text-xs font-semibold bg-mahjong-red hover:bg-crimson text-white cursor-pointer;
+  }
+
+  /* kalender interaktif pilihan tanggal booking */
+  .booking-cal-dropdown {
+    @apply hidden absolute inset-x-4 top-full mt-2 sm:inset-x-auto sm:right-0 sm:w-[340px] bg-white border border-gold rounded-2xl shadow-xl overflow-hidden z-40;
+  }
+
+  .booking-cal-dropdown.active {
+    @apply block;
+  }
+
+  .booking-cal-header {
+    @apply bg-burgundy text-ivory px-4 py-3.5 border-b border-gold flex items-center justify-between gap-2;
+  }
+
+  .booking-cal-month {
+    @apply font-heading text-base font-bold text-gold;
+  }
+
+  .booking-cal-nav {
+    @apply flex items-center gap-1.5;
+  }
+
+  .booking-cal-nav-btn {
+    @apply w-8 h-8 rounded-md border border-gold/60 bg-mahjong-red hover:bg-crimson text-ivory flex items-center justify-center text-xs cursor-pointer transition disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .booking-cal-today-btn {
+    @apply px-2.5 h-8 rounded-md border border-gold bg-gold text-burgundy hover:bg-beige text-[11px] font-bold cursor-pointer transition;
+  }
+
+  .booking-cal-body {
+    @apply p-4 bg-ivory;
+  }
+
+  .booking-cal-weekdays {
+    @apply grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-gray-500 mb-2;
+  }
+
+  .booking-cal-weekday-sun {
+    @apply text-crimson;
+  }
+
+  .booking-cal-grid {
+    @apply grid grid-cols-7 gap-1;
+  }
+
+  .booking-cal-day {
+    @apply relative h-10 rounded-lg text-xs font-semibold text-burgundy flex flex-col items-center justify-center border border-transparent hover:bg-beige hover:border-gold cursor-pointer transition;
+  }
+
+  .booking-cal-day.sunday,
+  .booking-cal-day.holiday {
+    @apply text-crimson;
+  }
+
+  .booking-cal-day.today {
+    @apply border-gold bg-beige/50;
+  }
+
+  .booking-cal-day.selected {
+    @apply bg-mahjong-red text-white border-gold shadow-sm hover:bg-mahjong-red;
+  }
+
+  .booking-cal-day.disabled {
+    @apply text-gray-300 cursor-not-allowed hover:bg-transparent hover:border-transparent;
+  }
+
+  .booking-cal-dot {
+    @apply w-1 h-1 rounded-full bg-gold mt-0.5;
+  }
+
+  .booking-cal-day.holiday .booking-cal-dot {
+    @apply bg-crimson;
+  }
+
+  .booking-cal-day.selected .booking-cal-dot {
+    @apply bg-gold;
+  }
+
+  .booking-cal-footer {
+    @apply px-4 py-3 bg-white border-t border-gold/40 flex items-center justify-between gap-2;
+  }
+
+  .booking-cal-selected-info {
+    @apply flex flex-col text-xs text-burgundy;
+  }
+
+  .booking-cal-holiday-tag {
+    @apply inline-block text-[11px] font-semibold text-crimson mt-0.5;
+  }
+
+  .booking-cal-limit-note {
+    @apply text-[11px] text-gray-500 mt-3 pt-2.5 border-t border-gold/30 text-center;
+  }
+
+  .booking-cal-close {
+    @apply px-3 h-8 rounded-md text-xs font-semibold bg-beige text-burgundy hover:bg-gold cursor-pointer transition shrink-0;
   }
 
   /* satu kartu meja (tanpa gambar, langsung info meja + slot waktu) */

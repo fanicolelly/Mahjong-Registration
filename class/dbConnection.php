@@ -21,7 +21,7 @@ class dbConnection
      * Parameter address, username, dan password punya nilai default,
      * jadi cukup panggil: new dbConnection('mahjong')
      */
-    public function __construct($database = 'mahjong', $address = '127.0.0.1', $username = 'root', $password = 'mysql')
+    public function __construct($database = 'mahjong', $address = '127.0.0.1', $username = 'root', $password = '')
     {
         $this->database = $database;
         $this->address  = $address;
