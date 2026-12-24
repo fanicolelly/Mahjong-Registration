@@ -44,7 +44,11 @@
                 header('Location: dashboard.php');
                 exit;
             } else {
-                $error_message = 'Email atau password salah.';
+                if(isset($result['kode']) && $result['kode'] === 'nonaktif') {
+                    $error_message = $result['message'];
+                } else {
+                    $error_message = 'Email atau password salah.';
+                }
             }
         } catch(PDOException $e) {
             $error_message = 'Email atau password salah.';

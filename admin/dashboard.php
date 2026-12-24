@@ -34,12 +34,14 @@
         $semua_meja    = $meja_model->getAll();
         $semua_booking = $booking_model->getAll();
 
-        // Hitung jumlah customer dan admin
+        // Hitung jumlah customer dan admin yang aktif ('SU001')
         foreach($semua_user as $row) {
-            if($row['role'] === 'admin') {
-                $total_admin++;
-            } else {
-                $total_customer++;
+            if(($row['id_status_user'] ?? '') === 'SU001') {
+                if($row['role'] === 'admin') {
+                    $total_admin++;
+                } else {
+                    $total_customer++;
+                }
             }
         }
 
@@ -83,12 +85,12 @@
     <!-- Kartu statistik (kerangka dasar yang bisa dikembangkan anggota lain) -->
     <div class="adm-stat-grid">
         <a href="user/index.php" class="adm-stat hover:border-gold transition">
-            <span class="adm-stat-label">Total Customer</span>
+            <span class="adm-stat-label">Customer Aktif</span>
             <span class="adm-stat-value"><?php echo $total_customer; ?></span>
         </a>
 
         <a href="user/index.php" class="adm-stat hover:border-gold transition">
-            <span class="adm-stat-label">Total Admin</span>
+            <span class="adm-stat-label">Admin Aktif</span>
             <span class="adm-stat-value"><?php echo $total_admin; ?></span>
         </a>
 

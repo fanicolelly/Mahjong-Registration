@@ -40,7 +40,7 @@
     <div class="adm-card">
         <!-- Toolbar pencarian dan tombol tambah -->
         <div class="adm-toolbar">
-            <input type="text" id="search" class="adm-search" placeholder="Cari nama, email, no HP, atau role...">
+            <input type="text" id="search" class="adm-search" placeholder="Cari nama, email, no HP, role, atau status...">
             <a href="tambah.php" class="adm-btn-add">
                 <i class="fa-solid fa-plus"></i> Tambah User
             </a>
@@ -56,6 +56,7 @@
                         <th class="adm-th">Email</th>
                         <th class="adm-th">No HP</th>
                         <th class="adm-th">Role</th>
+                        <th class="adm-th">Status</th>
                         <th class="adm-th">Terdaftar</th>
                         <th class="adm-th">Aksi</th>
                     </tr>
@@ -63,7 +64,7 @@
                 <tbody>
                     <?php if(empty($daftar_user)) { ?>
                         <tr>
-                            <td colspan="7" class="adm-td text-center text-gray-500">Belum ada data user</td>
+                            <td colspan="8" class="adm-td text-center text-gray-500">Belum ada data user</td>
                         </tr>
                     <?php } else { ?>
                         <?php foreach($daftar_user as $row) { ?>
@@ -85,6 +86,13 @@
                                         <span class="adm-badge-customer">Customer</span>
                                     <?php } ?>
                                 </td>
+                                <td class="adm-td">
+                                    <?php if($row['id_status_user'] === 'SU001') { ?>
+                                        <span class="status-badge"><?php echo htmlspecialchars($row['status_user'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                    <?php } else { ?>
+                                        <span class="adm-badge-inactive"><?php echo htmlspecialchars($row['status_user'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                    <?php } ?>
+                                </td>
                                 <td class="adm-td"><?php echo htmlspecialchars(date('d-m-Y', strtotime($row['created_at'])), ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td class="adm-td">
                                     <div class="flex items-center gap-2">
@@ -92,10 +100,15 @@
                                         <form method="POST" action="edit.php">
                                             <button type="submit" name="edit_id" value="<?php echo htmlspecialchars($row['id_user'], ENT_QUOTES, 'UTF-8'); ?>" class="adm-btn adm-btn-edit">Edit</button>
                                         </form>
-                                        <!-- Tombol hapus via POST (disembunyikan untuk akun sendiri) -->
+                                        <!-- Tombol nonaktifkan/aktifkan via POST (disembunyikan untuk akun sendiri) -->
                                         <?php if(!$adalah_diri_sendiri) { ?>
-                                            <form method="POST" action="hapus.php">
-                                                <button type="submit" name="delete_id" value="<?php echo htmlspecialchars($row['id_user'], ENT_QUOTES, 'UTF-8'); ?>" class="adm-btn adm-btn-delete" onclick="return confirm('Hapus data ini?')">Hapus</button>
+                                            <form method="POST" action="status.php">
+                                                <input type="hidden" name="user_id" value="<?php echo htmlspecialchars($row['id_user'], ENT_QUOTES, 'UTF-8'); ?>">
+                                                <?php if($row['id_status_user'] === 'SU001') { ?>
+                                                    <button type="submit" name="aksi" value="nonaktifkan" class="adm-btn adm-btn-delete" onclick="return confirm('Nonaktifkan user ini? User tidak bisa login, tetapi riwayat datanya tetap tersimpan.')">Nonaktifkan</button>
+                                                <?php } else { ?>
+                                                    <button type="submit" name="aksi" value="aktifkan" class="adm-btn adm-btn-activate" onclick="return confirm('Aktifkan kembali user ini?')">Aktifkan</button>
+                                                <?php } ?>
                                             </form>
                                         <?php } ?>
                                     </div>

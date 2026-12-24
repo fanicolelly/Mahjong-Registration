@@ -57,8 +57,12 @@
                 header('Location: index.php');
                 exit;
             } else {
-                // Pesan umum agar tidak membocorkan apakah akun ada atau rolenya berbeda
-                $error_message = 'Email atau password salah.';
+                if(isset($result['kode']) && $result['kode'] === 'nonaktif') {
+                    $error_message = $result['message'];
+                } else {
+                    // Pesan umum agar tidak membocorkan apakah akun ada atau rolenya berbeda
+                    $error_message = 'Email atau password salah.';
+                }
             }
         } catch(PDOException $e) {
             $error_message = 'Email atau password salah.';

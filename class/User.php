@@ -101,6 +101,11 @@ class User
             return ['success' => false, 'message' => 'Akun Anda bukan ' . $roleHarus . ', tidak bisa login di halaman ini.'];
         }
 
+        // Cek status akun (SU001 = Active)
+        if ($user['id_status_user'] !== 'SU001') {
+            return ['success' => false, 'kode' => 'nonaktif', 'message' => 'Akun Anda dinonaktifkan. Silakan hubungi admin.'];
+        }
+
         // Jangan simpan password ke session/return
         unset($user['password']);
 
@@ -133,25 +138,27 @@ class User
     }
 
     /**
-     * Ambil semua user beserta nama rolenya, urut berdasarkan ID (tanpa kolom password).
+     * Ambil semua user beserta nama role dan statusnya, urut berdasarkan ID (tanpa kolom password).
      */
     public function getAll()
     {
-        $sql = "SELECT u.id_user, u.nama, u.email, u.no_telp, u.created_at, u.id_role, r.role
+        $sql = "SELECT u.id_user, u.nama, u.email, u.no_telp, u.created_at, u.id_role, r.role, u.id_status_user, s.status_user
                 FROM users u
                 JOIN role r ON u.id_role = r.id_role
+                JOIN status_user s ON u.id_status_user = s.id_status_user
                 ORDER BY LENGTH(u.id_user) ASC, u.id_user ASC";
         return $this->conn->query($sql)->fetchAll();
     }
 
     /**
-     * Ambil satu data user beserta nama rolenya berdasarkan id_user (tanpa kolom password).
+     * Ambil satu data user beserta nama role dan statusnya berdasarkan id_user (tanpa kolom password).
      */
     public function getById($id_user)
     {
-        $sql = "SELECT u.id_user, u.nama, u.email, u.no_telp, u.created_at, u.id_role, r.role
+        $sql = "SELECT u.id_user, u.nama, u.email, u.no_telp, u.created_at, u.id_role, r.role, u.id_status_user, s.status_user
                 FROM users u
                 JOIN role r ON u.id_role = r.id_role
+                JOIN status_user s ON u.id_status_user = s.id_status_user
                 WHERE u.id_user = ?
                 LIMIT 1";
         $stmt = $this->conn->prepare($sql);
@@ -168,25 +175,15 @@ class User
     }
 
     /**
-     * Hitung jumlah akun yang memiliki role admin.
+     * Hitung jumlah akun admin yang berstatus aktif ('SU001').
      */
     private function countAdmin()
     {
         $sql = "SELECT COUNT(*)
                 FROM users u
                 JOIN role r ON u.id_role = r.id_role
-                WHERE r.role = 'admin'";
+                WHERE r.role = 'admin' AND u.id_status_user = 'SU001'";
         return (int) $this->conn->query($sql)->fetchColumn();
-    }
-
-    /**
-     * Hitung jumlah riwayat booking milik suatu user.
-     */
-    private function countBooking($id_user)
-    {
-        $stmt = $this->conn->prepare("SELECT COUNT(*) FROM booking WHERE id_user = ?");
-        $stmt->execute([$id_user]);
-        return (int) $stmt->fetchColumn();
     }
 
     /**
@@ -268,8 +265,8 @@ class User
             return ['success' => false, 'message' => 'Anda tidak bisa mengubah role akun Anda sendiri.'];
         }
 
-        // Pastikan minimal masih tersisa satu admin
-        if ($userLama['role'] === 'admin' && $roleBaru['role'] !== 'admin' && $this->countAdmin() <= 1) {
+        // Pastikan minimal masih tersisa satu admin aktif
+        if ($userLama['role'] === 'admin' && $userLama['id_status_user'] === 'SU001' && $roleBaru['role'] !== 'admin' && $this->countAdmin() <= 1) {
             return ['success' => false, 'message' => 'Minimal harus ada satu admin.'];
         }
 
@@ -296,9 +293,9 @@ class User
     }
 
     /**
-     * Hapus user oleh admin dengan pengecekan akun sendiri, admin terakhir, dan riwayat booking.
+     * Nonaktifkan user oleh admin (soft delete ke status Inactive 'SU002').
      */
-    public function delete($id_user, $id_user_login)
+    public function nonaktifkan($id_user, $id_user_login)
     {
         $user = $this->getById($id_user);
         if (!$user) {
@@ -306,21 +303,44 @@ class User
         }
 
         if ($id_user === $id_user_login) {
-            return ['success' => false, 'message' => 'Anda tidak bisa menghapus akun Anda sendiri.'];
+            return ['success' => false, 'message' => 'Anda tidak bisa menonaktifkan akun Anda sendiri.'];
+        }
+
+        // Master status_user: 'SU002' = Inactive
+        if ($user['id_status_user'] === 'SU002') {
+            return ['success' => false, 'message' => 'User sudah berstatus Inactive.'];
         }
 
         if ($user['role'] === 'admin' && $this->countAdmin() <= 1) {
-            return ['success' => false, 'message' => 'Minimal harus ada satu admin.'];
+            return ['success' => false, 'message' => 'Minimal harus ada satu admin aktif.'];
         }
 
-        if ($this->countBooking($id_user) > 0) {
-            return ['success' => false, 'message' => 'User tidak bisa dihapus karena sudah memiliki riwayat booking.'];
-        }
-
-        $stmt = $this->conn->prepare("DELETE FROM users WHERE id_user = ?");
+        // Ubah status user menjadi Inactive ('SU002') agar riwayat booking tetap tersimpan
+        $stmt = $this->conn->prepare("UPDATE users SET id_status_user = 'SU002' WHERE id_user = ?");
         $stmt->execute([$id_user]);
 
-        return ['success' => true, 'message' => 'User berhasil dihapus.'];
+        return ['success' => true, 'message' => 'User berhasil dinonaktifkan. Riwayat datanya tetap tersimpan.'];
+    }
+
+    /**
+     * Aktifkan kembali user yang berstatus Inactive ke Active ('SU001').
+     */
+    public function aktifkan($id_user)
+    {
+        $user = $this->getById($id_user);
+        if (!$user) {
+            return ['success' => false, 'message' => 'User tidak ditemukan.'];
+        }
+
+        // Master status_user: 'SU001' = Active
+        if ($user['id_status_user'] === 'SU001') {
+            return ['success' => false, 'message' => 'User sudah berstatus Active.'];
+        }
+
+        $stmt = $this->conn->prepare("UPDATE users SET id_status_user = 'SU001' WHERE id_user = ?");
+        $stmt->execute([$id_user]);
+
+        return ['success' => true, 'message' => 'User berhasil diaktifkan kembali.'];
     }
 
     /**

@@ -130,6 +130,19 @@
                 <input type="text" id="id_user_tampil" class="form-input bg-gray-100" value="<?php echo htmlspecialchars($user_data['id_user'], ENT_QUOTES, 'UTF-8'); ?>" readonly disabled>
             </div>
 
+            <!-- Status akun (read-only) -->
+            <div class="form-group">
+                <span class="form-label">Status Akun</span>
+                <div>
+                    <?php if($user_data['id_status_user'] === 'SU001') { ?>
+                        <span class="status-badge"><?php echo htmlspecialchars($user_data['status_user'], ENT_QUOTES, 'UTF-8'); ?></span>
+                    <?php } else { ?>
+                        <span class="adm-badge-inactive"><?php echo htmlspecialchars($user_data['status_user'], ENT_QUOTES, 'UTF-8'); ?></span>
+                    <?php } ?>
+                </div>
+                <span class="form-hint">Status diubah lewat tombol Nonaktifkan/Aktifkan di daftar user.</span>
+            </div>
+
             <!-- Nama lengkap -->
             <div class="form-group">
                 <label for="nama" class="form-label">Nama Lengkap</label>

@@ -1591,4 +1591,14 @@
   .prf-card-title {
     @apply font-heading text-xl font-bold text-burgundy mb-4 pb-3 border-b border-gray-200;
   }
+
+  /* badge status user tidak aktif */
+  .adm-badge-inactive {
+    @apply inline-block text-xs font-semibold bg-gray-200 text-gray-600 rounded-full px-3 py-0.5;
+  }
+
+  /* tombol aktifkan kembali user berwarna hijau */
+  .adm-btn-activate {
+    @apply bg-green-600 text-white hover:bg-green-700;
+  }
 }
